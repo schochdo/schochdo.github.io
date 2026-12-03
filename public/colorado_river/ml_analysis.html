@@ -214,7 +214,7 @@
 
       <div class="mt-1.5 pt-1.5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500 shrink-0">
         <span><strong>RBI</strong> = &Sigma;|&Delta;q| / &Sigma;q (0.00 steady &rarr; 1.00 extreme flash) &bull; Bubble size scaled by volume</span>
-        <a href="https://waterservices.usgs.gov/docs/dv-service/" target="_blank" rel="noopener noreferrer" class="text-[#2b5c8f] hover:underline font-semibold">USGS Daily Values (WY 2016–2025) ↗</a>
+        <span><a href="https://waterservices.usgs.gov/docs/dv-service/" target="_blank" rel="noopener noreferrer" class="text-[#2b5c8f] hover:underline font-semibold">USGS Daily Values (WY 2016–2025) ↗</a> · <span class="font-mono text-[10px] text-stone-400">Chart.js v4</span></span>
       </div>
     </section>
 
@@ -230,9 +230,11 @@
             Full-record daily mean hydrograph (cfs)
           </p>
         </div>
-        <a id="selected-usgs-link" href="https://waterdata.usgs.gov/monitoring-location/09180500/#parameterCode=00060" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-mono font-semibold text-[#2b5c8f] hover:underline shrink-0">
-          USGS #09180500 ↗
-        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="selected-usgs-link" href="https://waterdata.usgs.gov/monitoring-location/09180500/#parameterCode=00060" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-mono font-semibold text-[#2b5c8f] hover:underline">
+            USGS #09180500 ↗
+          </a>
+        </div>
       </div>
 
       <!-- 4 Compact Metrics Strip -->
@@ -258,6 +260,11 @@
       <div class="relative flex-1 min-h-0 w-full">
         <canvas id="chart-hydrograph"></canvas>
       </div>
+
+      <div class="mt-1 pt-1 border-t border-stone-200 flex items-center justify-between gap-2 text-[10px] text-slate-500 shrink-0">
+        <span class="font-mono">USGS Daily Mean Discharge (cfs)</span>
+        <span class="font-mono text-[10px] text-stone-400 font-normal shrink-0">Chart.js v4</span>
+      </div>
     </section>
 
     <!-- BOTTOM RIGHT: 5 Normalized Basin Flow Regimes -->
@@ -280,7 +287,7 @@
 
       <div class="mt-1 pt-1 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 shrink-0">
         <span>Desert Bimodal = Little Colorado (#09402000) + Paria (#09382000): winter rain/snowmelt + Aug–Oct monsoon</span>
-        <span class="font-mono">Full USGS Record &amp; CDWR</span>
+        <span class="font-mono shrink-0 ml-auto">Full USGS Record &amp; CDWR · <span class="text-stone-400">Chart.js v4</span></span>
       </div>
     </section>
 

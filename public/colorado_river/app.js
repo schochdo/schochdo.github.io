@@ -454,12 +454,12 @@ print(f"${cleanName}: {float(val['value']):,.0f} AF at {val['dateTime']}")`
 
   const cdwrAbbrev = CDWR_RES_MAP[res.id];
   if (cdwrAbbrev) {
-    const endpointUrl = `https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeseriesday/?abbrev=${cdwrAbbrev}&parameter=STORAGE&format=json`;
+    const endpointUrl = `https://dwr.state.co.us/Tools/Stations/${cdwrAbbrev}`;
     return {
       codeTitle: `Colorado DWR: ${cdwrAbbrev}`,
       endpointUrl,
-      endpointLabel: 'CDWR REST API',
-      notes: 'Colorado DWR HydroBase daily reservoir storage accounting.',
+      endpointLabel: `CDSS Station Portal (${cdwrAbbrev})`,
+      notes: 'Colorado DWR HydroBase daily reservoir storage accounting. Unauthenticated REST API queries are capped at 600,000 rows/day per IP; register a free apiKey at dwr.state.co.us/Rest/GET/Help for high-volume pulls.',
       pythonCode: `import requests
 
 # Colorado DWR HydroBase REST API v2 — Daily Reservoir Storage
@@ -481,12 +481,12 @@ print(f"${cleanName}: {float(latest['measValue']):,.0f} {latest['measUnit']} on 
 function buildCdwrTunnelApiSpec(abbrev, displayName, notes) {
   if (!abbrev) return null;
   const cleanName = String(displayName || abbrev).replace(/["\\]/g, '');
-  const endpointUrl = `https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?abbrev=${encodeURIComponent(abbrev)}&format=json`;
+  const endpointUrl = `https://dwr.state.co.us/Tools/Stations/${encodeURIComponent(abbrev)}?params=DISCHRG`;
   return {
     codeTitle: `Colorado DWR: ${abbrev}`,
     endpointUrl,
-    endpointLabel: 'CDWR REST API',
-    notes: notes || 'Colorado DWR HydroBase hourly surface water / diversion telemetry.',
+    endpointLabel: `CDSS Station Portal (${abbrev})`,
+    notes: notes || 'Colorado DWR HydroBase hourly surface water / diversion telemetry. Unauthenticated REST API queries are capped at 600,000 rows/day per IP.',
     pythonCode: `import requests
 
 # Colorado DWR HydroBase REST API v2 — Hourly Discharge
@@ -604,16 +604,34 @@ const basemapLayerKeys = [
   'esriSatellite', 'esriRelief', 'openTopo'
 ];
 
+// Harmonized Satellite protocol: serves Esri Clarity true-color mosaic at z <= 11
+// (avoiding Esri TerraColor's saturated orange z <= 11 tint) and modern high-res
+// Esri World Imagery (Maxar/NAIP) at z >= 12 so 3D perspective quadtrees never show
+// an orange-to-olive tile cliff across the z=11/12 LOD boundary.
+if (typeof maplibregl !== 'undefined' && typeof maplibregl.addProtocol === 'function') {
+  maplibregl.addProtocol('esri-sat-harmonized', async (params, abortController) => {
+    const m = params.url.match(/^esri-sat-harmonized:\/\/(\d+)\/(\d+)\/(\d+)/);
+    if (!m) throw new Error('Invalid satellite tile URL: ' + params.url);
+    const z = Number(m[1]), y = Number(m[2]), x = Number(m[3]);
+    const targetUrl = z <= 11
+      ? `https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`
+      : `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+    const resp = await fetch(targetUrl, { signal: abortController ? abortController.signal : undefined });
+    if (!resp.ok) throw new Error(`Satellite tile HTTP ${resp.status}`);
+    return { data: await resp.arrayBuffer() };
+  });
+}
+
 const initialStyle = {
   version: 8,
   glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   sources: {
     'terrain-dem': {
       type: 'raster-dem',
-      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-      tileSize: 256,
+      tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],
+      tileSize: 512,
       encoding: 'terrarium',
-      maxzoom: 12
+      maxzoom: 14
     },
     'basemap-esriNatGeo': {
       type: 'raster',
@@ -645,7 +663,7 @@ const initialStyle = {
     },
     'basemap-esriSatellite': {
       type: 'raster',
-      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      tiles: ['esri-sat-harmonized://{z}/{y}/{x}'],
       tileSize: 256,
       maxzoom: 19,
       attribution: 'Tiles &copy; Esri'
@@ -659,10 +677,10 @@ const initialStyle = {
     },
     'basemap-openTopo': {
       type: 'raster',
-      tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
+      tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'],
       tileSize: 256,
-      maxzoom: 17,
-      attribution: 'Tiles &copy; OpenTopoMap'
+      maxzoom: 16,
+      attribution: 'Tiles &copy; USGS The National Map'
     },
     'basemap-vector-labels': {
       type: 'vector',
@@ -670,6 +688,8 @@ const initialStyle = {
     }
   },
   layers: [
+    // Solid sandstone base prevents stale 3D terrain FBO textures while raster tiles load
+    { id: 'basemap-background', type: 'background', paint: { 'background-color': '#ebe5d8' } },
     // Terrain with Labels active by default
     { id: 'layer-esriTerrain', type: 'raster', source: 'basemap-esriTerrain', layout: { visibility: 'visible' } },
     { id: 'layer-esriNatGeo', type: 'raster', source: 'basemap-esriNatGeo', layout: { visibility: 'none' } },
@@ -992,7 +1012,7 @@ function changeBasemap(key) {
     esriPhysical: 'Tiles &copy; Esri &mdash; US NPS, USGS',
     esriSatellite: 'Tiles &copy; Esri',
     esriRelief: 'Tiles &copy; Esri &mdash; USGS, METI, NASA',
-    openTopo: 'Tiles &copy; OpenTopoMap &mdash; &copy; OpenStreetMap'
+    openTopo: 'Tiles &copy; USGS The National Map'
   };
   const attribEl = document.getElementById('legend-attribution');
   if (attribEl) {
@@ -1225,16 +1245,23 @@ document.addEventListener("keydown", (e) => {
 
 async function fetchLiveUSGS() {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
 
   try {
     // Exclude discontinued / dead stations: 09423000 (Davis Dam), 09427520 (Parker Dam), 09421500 (Hoover Dam), 09400000 (Winslow), 09307000 (Ouray dup)
-    const sites = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09474000,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000";
-    const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${sites}&parameterCd=00060,62614,00054&siteStatus=all`;
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: controller.signal });
+    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09474000,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
+    const chunks = [];
+    for (let i = 0; i < siteList.length; i += 25) {
+      chunks.push(siteList.slice(i, i + 25).join(","));
+    }
+    const responses = await Promise.all(chunks.map(async (chunk) => {
+      const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${chunk}&parameterCd=00060,62614,00054&siteStatus=all`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: controller.signal });
+      if (!res.ok) throw new Error(`USGS HTTP ${res.status}`);
+      return res.json();
+    }));
     clearTimeout(timeoutId);
-    if (!res.ok) throw new Error(`USGS HTTP ${res.status}`);
-    const data = await res.json();
+    const data = { value: { timeSeries: responses.flatMap(r => r?.value?.timeSeries || []) } };
     const siteNames = {
       // Mainstem USGS Gages
       "09010500": "Colorado River below Baker Gulch near Grand Lake, CO",
@@ -1384,7 +1411,7 @@ async function fetchLiveUSGS() {
 
 async function fetchLiveCDWR() {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
 
   try {
     const abbrevs = "DILRESCO,GRARESCO,GRERESCO,HOMRESCO,ADATUNCO,MOFTUNCO,ROBTUNCO,BOUTUNCO";
@@ -5320,7 +5347,7 @@ function updateSidebar(metrics) {
       const pct = isOffline ? 0 : Math.max(2, (flow / maxFlow) * 100);
       const portal = getPortalInfo(meta || { name: name });
       const portalLink = portal ? `<a href="${portal.url}" target="_blank" rel="noopener" title="Open official ${portal.name}" onclick="event.stopPropagation();" style="margin-left:6px; color:${color}; text-decoration:none; font-size:12px; font-weight:800;">↗</a>` : '';
-      const offlineText = isDiscontinued ? 'Discontinued (2022)' : 'Telemetry Offline';
+      const offlineText = isDiscontinued ? 'Discontinued 2022 (~1,298 cfs est. avg)' : 'Telemetry Offline';
       const valDisplay = isOffline 
         ? `<span class="flow-bar-val" style="color: #64748b; font-size: 11px; font-weight: 700;">${offlineText}</span>`
         : `<span class="flow-bar-val" style="color: ${color}">${Math.round(flow).toLocaleString()} cfs ${statusLabel ? `<span style="font-size:10px; font-weight:600; color:#8a4b1f;">(${statusLabel})</span>` : ''}</span>`;
@@ -5663,7 +5690,7 @@ function populateTelemetryTable(metrics) {
         : '';
       const cReading = c.flow_cfs != null
         ? (c.data_status === 'delayed' && md ? `${c.flow_cfs.toLocaleString()} cfs (Monthly · ${md})` : `${c.flow_cfs.toLocaleString()} cfs`)
-        : (c.id === '09424150' ? 'Discontinued (2022)' : 'Telemetry Offline');
+        : (c.id === '09424150' ? 'Discontinued 2022 (~1,298 cfs est. avg)' : 'Telemetry Offline');
       return {
         id: c.id,
         name: c.name,

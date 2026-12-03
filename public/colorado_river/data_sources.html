@@ -100,7 +100,7 @@
             </h2>
             <p class="text-[11px] text-stone-500">The foundational legal compacts dividing interstate entitlements across the seven basin states and the Republic of Mexico</p>
           </div>
-          <span class="text-[11px] font-mono text-stone-500 tabular-nums">Rate Bridge: 1 MAF/yr ≈ 1,381.16 cfs</span>
+          <span class="text-[11px] font-mono text-stone-500 tabular-nums">Rate Bridge: 1 MAF/yr ≈ 1,381 cfs sustained for 1 full year (365.25 days)</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -172,66 +172,10 @@
                 Treaty Series 994 allocates 1.50 MAF/yr to Mexico at the Northerly and Southerly International Boundaries (Morelos Dam), subject to Minute 323 / 330 shortage reductions. CY 2000–2024 measured boundary deliveries (USBR LC CUL Tab 'Mexico') averaged 1.68 MAF/yr.
               </p>
             </div>
-            <a href="https://www.ibwc.gov/treaties-minutes/water-treaties/" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 font-bold text-[11px] inline-flex items-center gap-1 mt-auto pt-2 border-t border-stone-100">
+            <a href="https://www.ibwc.gov/treaties/" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 font-bold text-[11px] inline-flex items-center gap-1 mt-auto pt-2 border-t border-stone-100">
               IBWC Treaty &amp; Minutes Archive <span class="text-[9px]">↗</span>
             </a>
           </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: MASTER PROVENANCE & CITATION REGISTRY -->
-      <section id="sec-accounting" class="space-y-3 scroll-mt-6">
-        <div class="border-b border-stone-200 pb-2 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-black text-stone-900 tracking-tight flex items-center gap-2">
-              <span class="w-2 h-2 rounded-[1px] bg-emerald-700"></span>
-              <span>2. Master Provenance &amp; Citation Registry (2000–2024 Macro Budget &amp; Historical Archives)</span>
-            </h2>
-            <p class="text-[11px] text-stone-500">Every file, worksheet tab, row/column locator, observation window, local <code>data/raw/</code> path, and SHA-256 checksum backing the SQLite database and website JSONs</p>
-          </div>
-          <span id="provenance-count" class="text-[11px] font-mono font-semibold text-stone-600 tabular-nums">Loading registry…</span>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f5f2eb] border border-stone-300 rounded-[2px] p-2.5">
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <button type="button" data-prov-cat="all" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-stone-900 text-white border border-stone-900">All Sources</button>
-            <button type="button" data-prov-cat="accounting_archive" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Accounting Workbooks</button>
-            <button type="button" data-prov-cat="compact" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Compacts &amp; Law</button>
-            <button type="button" data-prov-cat="historical_series" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Historical Series</button>
-            <button type="button" data-prov-cat="live_api" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Live Telemetry APIs</button>
-            <button type="button" data-prov-cat="gis_layer" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">GIS Layers</button>
-          </div>
-          <input id="provenance-search" type="search" placeholder="Filter by ID, agency, sheet, station..." class="px-2.5 py-1 text-[11px] bg-white border border-stone-300 rounded-[2px] w-full sm:w-64 focus:outline-none focus:border-stone-600" />
-        </div>
-
-        <div class="overflow-x-auto border border-stone-200 rounded-[2px]">
-          <table class="w-full text-left border-collapse text-[11px]">
-            <thead>
-              <tr class="bg-stone-100 border-b border-stone-300 text-[10px] font-bold text-stone-600 uppercase tracking-wider">
-                <th class="p-2.5">Source ID &amp; Scope</th>
-                <th class="p-2.5">Agency, Dataset &amp; Local Raw Archive (SHA-256)</th>
-                <th class="p-2.5">Period &amp; Basis</th>
-                <th class="p-2.5">Exact Locator (Sheet / Tab / Parameter)</th>
-                <th class="p-2.5">Direct Official Source</th>
-              </tr>
-            </thead>
-            <tbody id="provenance-tbody" class="divide-y divide-stone-200 bg-white">
-              <tr>
-                <td class="p-2.5 font-mono text-[10px] text-stone-800">usbr_uc_cul_1971_2024</td>
-                <td class="p-2.5">Upper Colorado System CUL Summary (1971–2024)</td>
-                <td class="p-2.5 whitespace-nowrap">CY 1971–2024 (CY)</td>
-                <td class="p-2.5">Sheet 'Summary', Rows 6–28 &amp; 37–259, Cols AJ:BH (2000–2024)</td>
-                <td class="p-2.5"><a href="https://www.usbr.gov/uc/DocLibrary/Reports/ConsumptiveUsesLosses/20251201-UpperColoradoCUL1971-2025_v24.5_MajorTribSummary-DataSummariesFigures.xlsx" target="_blank" rel="noopener" class="text-sky-700 font-bold hover:underline">USBR XLSX ↗</a></td>
-              </tr>
-              <tr>
-                <td class="p-2.5 font-mono text-[10px] text-stone-800">usbr_lc_cul_1971_2024</td>
-                <td class="p-2.5">Lower Colorado System CUL Data (1971–2024)</td>
-                <td class="p-2.5 whitespace-nowrap">CY 1971–2024 (CY)</td>
-                <td class="p-2.5">Tabs 'Mainstream', 'Mainstream_Reservoirs', 'Mexico', 'Tributary', YEAR 2000–2024</td>
-                <td class="p-2.5"><a href="https://www.usbr.gov/lc/region/g4000/4200Rpts/CULReport/1971-2024%20Lower%20Colorado%20River%20System%20CUL%20Data.xlsx" target="_blank" rel="noopener" class="text-sky-700 font-bold hover:underline">USBR XLSX ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </section>
 
@@ -405,6 +349,63 @@
           </table>
         </div>
       </section>
+
+      <!-- SECTION 2: MASTER PROVENANCE & CITATION REGISTRY -->
+      <section id="sec-accounting" class="space-y-3 scroll-mt-6">
+        <div class="border-b border-stone-200 pb-2 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-black text-stone-900 tracking-tight flex items-center gap-2">
+              <span class="w-2 h-2 rounded-[1px] bg-emerald-700"></span>
+              <span>2. Master Provenance &amp; Citation Registry (2000–2024 Macro Budget &amp; Historical Archives)</span>
+            </h2>
+            <p class="text-[11px] text-stone-500">Every source file, worksheet tab, row/column locator, observation window, and local <code>data/raw/</code> path backing the SQLite database and website JSONs</p>
+          </div>
+          <span id="provenance-count" class="text-[11px] font-mono font-semibold text-stone-600 tabular-nums">Loading registry…</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f5f2eb] border border-stone-300 rounded-[2px] p-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <button type="button" data-prov-cat="all" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-stone-900 text-white border border-stone-900">All Sources</button>
+            <button type="button" data-prov-cat="accounting_archive" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Accounting Workbooks</button>
+            <button type="button" data-prov-cat="compact" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Compacts &amp; Law</button>
+            <button type="button" data-prov-cat="historical_series" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Historical Series</button>
+            <button type="button" data-prov-cat="live_api" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Live Telemetry APIs</button>
+            <button type="button" data-prov-cat="gis_layer" class="prov-filter-btn px-2 py-1 rounded-[2px] bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">GIS Layers</button>
+          </div>
+          <input id="provenance-search" type="search" placeholder="Filter by ID, agency, sheet, station..." class="px-2.5 py-1 text-[11px] bg-white border border-stone-300 rounded-[2px] w-full sm:w-64 focus:outline-none focus:border-stone-600" />
+        </div>
+
+        <div class="overflow-x-auto border border-stone-200 rounded-[2px]">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-300 text-[10px] font-bold text-stone-600 uppercase tracking-wider">
+                <th class="p-2.5">Source ID &amp; Scope</th>
+                <th class="p-2.5">Agency, Dataset &amp; Local Raw Archive</th>
+                <th class="p-2.5">Period &amp; Basis</th>
+                <th class="p-2.5">Exact Locator (Sheet / Tab / Parameter)</th>
+                <th class="p-2.5">Direct Official Source</th>
+              </tr>
+            </thead>
+            <tbody id="provenance-tbody" class="divide-y divide-stone-200 bg-white">
+              <tr>
+                <td class="p-2.5 font-mono text-[10px] text-stone-800">usbr_uc_cul_1971_2024</td>
+                <td class="p-2.5">Upper Colorado System CUL Summary (1971–2024)</td>
+                <td class="p-2.5 whitespace-nowrap">CY 1971–2024 (CY)</td>
+                <td class="p-2.5">Sheet 'Summary', Rows 6–28 &amp; 37–259, Cols AJ:BH (2000–2024)</td>
+                <td class="p-2.5"><a href="https://www.usbr.gov/uc/DocLibrary/Reports/ConsumptiveUsesLosses/20251201-UpperColoradoCUL1971-2025_v24.5_MajorTribSummary-DataSummariesFigures.xlsx" target="_blank" rel="noopener" class="text-sky-700 font-bold hover:underline">USBR XLSX ↗</a></td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-mono text-[10px] text-stone-800">usbr_lc_cul_1971_2024</td>
+                <td class="p-2.5">Lower Colorado System CUL Data (1971–2024)</td>
+                <td class="p-2.5 whitespace-nowrap">CY 1971–2024 (CY)</td>
+                <td class="p-2.5">Tabs 'Mainstream', 'Mainstream_Reservoirs', 'Mexico', 'Tributary', YEAR 2000–2024</td>
+                <td class="p-2.5"><a href="https://www.usbr.gov/lc/region/g4000/4200Rpts/CULReport/1971-2024%20Lower%20Colorado%20River%20System%20CUL%20Data.xlsx" target="_blank" rel="noopener" class="text-sky-700 font-bold hover:underline">USBR XLSX ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
     </main>
 
     <!-- Page Footer -->
@@ -433,7 +434,7 @@
       };
 
       let allSources = [];
-      let activeCat = 'all';
+      let activeCat = 'accounting_archive';
       let searchTerm = '';
 
       function renderTable() {
@@ -456,16 +457,44 @@
         }
         tbody.innerHTML = filtered.map((s) => {
           const cat = CAT_LABELS[s.category] || { label: s.category, cls: 'bg-stone-100 text-stone-700 border-stone-200' };
-          const hashShort = s.sha256 ? `SHA-256: ${s.sha256.slice(0, 12)}… (${fmtBytes(s.bytes)})` : fmtBytes(s.bytes);
+          const hashShort = fmtBytes(s.bytes);
           const rawLine = s.local_raw_path ? `<div class="text-[10px] font-mono text-stone-500 mt-0.5 break-all">${esc(s.local_raw_path)} • ${esc(hashShort)}</div>` : `<div class="text-[10px] text-stone-400 mt-0.5">${esc(hashShort)}</div>`;
           const usbrCsvMatch = (s.official_url || '').match(/^(https:\/\/www\.usbr\.gov\/uc\/water\/hydrodata\/reservoir_data\/(\d+))\/csv\/\d+\.csv$/);
-          const primaryUrl = usbrCsvMatch ? `${usbrCsvMatch[1]}/dashboard.html` : s.official_url;
-          const primaryLabel = usbrCsvMatch ? 'USBR Dashboard ↗' : 'Official Source ↗';
+          const cdwrApiMatch = (s.official_url || '').match(/^https:\/\/dwr\.state\.co\.us\/Rest\/GET\/api\/v2\/telemetrystations\/[^?]+\?.*abbrev=([A-Z0-9]+)/i);
+          const usgsJsonMatch = (s.official_url || '').match(/^https:\/\/waterservices\.usgs\.gov\/nwis\/(dv|iv)\/\?.*format=json.*sites=(\d{8})/i);
+          const cdwrAbbrev = cdwrApiMatch ? cdwrApiMatch[1].toUpperCase() : null;
+          const cdwrPortalUrl = cdwrAbbrev
+            ? (cdwrAbbrev.endsWith('TUNCO')
+              ? `https://dwr.state.co.us/Tools/Stations/${cdwrAbbrev}?params=DISCHRG`
+              : `https://dwr.state.co.us/Tools/Stations/${cdwrAbbrev}`)
+            : null;
+          const usgsPortalUrl = usgsJsonMatch
+            ? `https://waterdata.usgs.gov/monitoring-location/USGS-${usgsJsonMatch[2]}/#parameterCode=00060`
+            : null;
+          const usgsDocsUrl = usgsJsonMatch
+            ? (usgsJsonMatch[1].toLowerCase() === 'iv'
+              ? 'https://waterservices.usgs.gov/docs/instantaneous-values/instantaneous-values-details/'
+              : 'https://waterservices.usgs.gov/docs/dv-service/daily-values-service-details/')
+            : null;
+          const primaryUrl = usbrCsvMatch
+            ? `${usbrCsvMatch[1]}/dashboard.html`
+            : (cdwrPortalUrl || usgsPortalUrl || s.official_url);
+          const primaryLabel = usbrCsvMatch
+            ? 'USBR Dashboard ↗'
+            : cdwrPortalUrl
+              ? `CDSS Station (${cdwrAbbrev}) ↗`
+              : usgsPortalUrl
+                ? `USGS Gage (#${usgsJsonMatch[2]}) ↗`
+                : 'Official Source ↗';
           const secondaryLink = usbrCsvMatch
             ? `<a href="${esc(s.official_url)}" download target="_blank" rel="noopener noreferrer" class="text-[10px] text-stone-600 hover:text-stone-900 hover:underline block mt-0.5">Raw CSV (download) ↗</a>`
-            : ((s.doc_url && s.doc_url !== s.official_url)
-              ? `<a href="${esc(s.doc_url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-stone-600 hover:text-stone-900 hover:underline block mt-0.5">Docs / Reference ↗</a>`
-              : '');
+            : cdwrPortalUrl
+              ? `<a href="https://dwr.state.co.us/Rest/GET/Help" target="_blank" rel="noopener noreferrer" class="text-[10px] text-stone-600 hover:text-stone-900 hover:underline block mt-0.5">CDSS REST API Docs ↗</a>`
+              : usgsDocsUrl
+                ? `<a href="${usgsDocsUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-stone-600 hover:text-stone-900 hover:underline block mt-0.5">USGS API Docs ↗</a>`
+                : ((s.doc_url && s.doc_url !== s.official_url)
+                  ? `<a href="${esc(s.doc_url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-stone-600 hover:text-stone-900 hover:underline block mt-0.5">Docs / Reference ↗</a>`
+                  : '');
           return `
             <tr class="hover:bg-stone-50/80 transition">
               <td class="p-2.5 align-top">
@@ -516,7 +545,9 @@
         .then((r) => r.json())
         .then((data) => {
           allSources = data.sources || [];
-          renderTable();
+          const defaultBtn = document.querySelector('[data-prov-cat="accounting_archive"]');
+          if (defaultBtn) defaultBtn.click();
+          else renderTable();
         })
         .catch(() => {
           const countEl = document.getElementById('provenance-count');

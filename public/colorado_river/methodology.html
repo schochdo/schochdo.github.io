@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Architecture &amp; Methodology — Colorado River Basin</title>
+  <title>Methodology — Colorado River Basin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
   <!-- Compact Standard Header -->
   <header class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-4 border-b border-stone-300">
     <div>
-      <h1 class="text-lg md:text-xl font-black text-slate-900 tracking-tight leading-none">Architecture &amp; Methodology</h1>
+      <h1 class="text-lg md:text-xl font-black text-slate-900 tracking-tight leading-none">Methodology</h1>
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
@@ -181,7 +181,7 @@
         <div class="space-y-3">
           <h3 class="font-bold text-slate-900 text-sm">The Decoupled Static Edge Solution</h3>
           <p class="text-slate-600 leading-relaxed">
-            Instead of running a live server, this platform compiles all hydrologic records into versioned, static JSON contracts distributed via <strong>GitHub Pages</strong>. This provides:
+            Instead of running a live server, this platform exports all hydrologic records into static JSON files served via <strong>GitHub Pages</strong>. This provides:
           </p>
           <div class="space-y-2 text-slate-700">
             <div class="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-[2px]">
@@ -199,6 +199,43 @@
           </div>
         </div>
       </div>
+
+      <!-- Exact 6-Step GitHub Actions Execution Sequence -->
+      <div class="mt-4 pt-4 border-t border-stone-200 text-xs">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+          <h3 class="font-bold text-slate-900 text-sm">Sequential Scripts Executed by <code class="inline-code">.github/workflows/update_data.yml</code></h3>
+          <span class="text-[11px] font-mono text-slate-500">cron: 0 */6 * * * (4× daily) · ubuntu-latest · Python 3.11</span>
+        </div>
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-slate-700">
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">1. src/fetch_water_data.py</strong>
+            Queries live USGS streamflows/canals, Colorado CDSS trans-mountain tunnels, USBR Lower Basin hourly dam releases, and current reservoir storage; validates mass balance and writes to SQLite.
+          </li>
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">2. src/fetch_historical_portal_data.py</strong>
+            Refreshes the USBR historical reservoir storage and elevation matrices (<code class="inline-code">1935–present</code>) and updates the combined basin storage timeline in SQLite.
+          </li>
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">3. src/fetch_replay_7d.py</strong>
+            Pulls USGS's rolling 7-day 15-minute archive (<code class="inline-code">period=P7D</code>), downsamples to 1-hour steps, and updates the 7-day Flow Replay matrix.
+          </li>
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">4. src/fetch_replay_30d.py</strong>
+            Pulls USGS's rolling 30-day archive (<code class="inline-code">period=P30D</code>), downsamples to 2-hour steps, and updates the 30-day Flow Replay matrix.
+          </li>
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">5. scripts/export_sqlite_to_json.py</strong>
+            Exports all static frontend JSON files (<code class="inline-code">web/data/*.json</code>) directly from <code class="inline-code">data/colorado_river_basin.db</code> so the web UI and database stay in sync.
+          </li>
+          <li class="p-2.5 bg-stone-50 border border-stone-200 rounded-[2px]">
+            <strong class="text-slate-900 block font-mono text-[11px] mb-0.5">6. scripts/data_smoke_test.py → git push</strong>
+            Verifies SQLite-to-JSON parity, schema integrity, and provenance checks. If any step fails, the workflow aborts so broken data is never committed or published.
+          </li>
+        </ol>
+        <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
+          <strong>Browser vs. Annual Updates:</strong> On page load and manual refresh, <code class="inline-code">web/map.html</code> and <code class="inline-code">web/telemetry.html</code> also overlay live USGS IV gages and live Colorado CDSS tunnels directly in the browser. Static annual workbooks in <code class="inline-code">data/raw/</code> (USBR Natural Flow, Consumptive Uses &amp; Losses, and 10-year RBI baselines) are refreshed once per year after the Water Year ends (Sep 30) via <code class="inline-code">scripts/download_raw_sources.py</code>, <code class="inline-code">scripts/build_database.py</code>, and <code class="inline-code">src/compute_rbi_and_sentinels.py</code>.
+        </p>
+      </div>
     </section>
 
     <!-- ================================================================ -->
@@ -210,19 +247,19 @@
           <span class="w-2.5 h-2.5 rounded-[1px] bg-purple-700"></span>
           <h2 class="text-base md:text-lg font-black text-slate-900 tracking-tight">3. The Relational SQLite Basin Database (<code class="text-sm font-mono text-purple-900">colorado_river_basin.db</code>)</h2>
         </div>
-        <p class="text-xs text-slate-500 mt-0.5">Structured relational persistence bridging messy raw government feeds with lightweight client JSON contracts</p>
+        <p class="text-xs text-slate-500 mt-0.5">Single relational database bridging raw government feeds and lightweight frontend JSON files</p>
       </div>
 
       <div class="space-y-4 text-xs">
         <p class="text-slate-600 leading-relaxed">
-          All authoritative agency reference files are archived immutably in <code class="inline-code">data/raw/</code> (<strong>27 reference files</strong>, <strong>50.3 MB</strong>, SHA-256 verified in <code class="inline-code">data/raw/MANIFEST.csv</code>) and compiled alongside live telemetry into a single relational <strong>SQLite database</strong> (<code class="inline-code">data/colorado_river_basin.db</code>, <strong>2.7 MB</strong>, <strong>31 tables</strong> and <strong>2 analytical views</strong>). No ingestion script writes analytics JSON directly; every static dataset in <code class="inline-code">web/data/</code> is compiled solely by <code class="inline-code">scripts/export_sqlite_to_json.py</code>.
+          Agency reference files are saved in <code class="inline-code">data/raw/</code> (<strong>27 files</strong>, <strong>50.3 MB</strong>, indexed in <code class="inline-code">data/raw/MANIFEST.csv</code>) and loaded alongside live telemetry into a single <strong>SQLite database</strong> (<code class="inline-code">data/colorado_river_basin.db</code>, <strong>2.7 MB</strong>). No ingestion script writes analytics JSON directly; every static dataset in <code class="inline-code">web/data/</code> is exported from SQLite by <code class="inline-code">scripts/export_sqlite_to_json.py</code>.
         </p>
 
         <!-- End-to-End Unidirectional Data Pipeline Flowchart -->
         <div class="p-3.5 bg-[#faf8f4] border border-[#cfc8ba] rounded-[2px]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-700">Data Pipeline &amp; Browser Delivery</span>
-            <span class="text-[10px] font-mono text-slate-500">Raw Archives + 6h Actions &rarr; SQLite SSOT &rarr; 10 Static JSONs &rarr; Browser CORS / Fallback</span>
+            <span class="text-[10px] font-mono text-slate-500">Raw Archives + 6h Actions &rarr; SQLite &rarr; 10 Static JSONs &rarr; Browser Live Overlay</span>
           </div>
           <svg viewBox="0 0 960 206" class="w-full h-auto block" role="img" aria-label="End-to-end Colorado River Basin data pipeline flowchart">
             <defs>
@@ -243,7 +280,7 @@
             <text x="16" y="24" font-size="10" font-weight="800" fill="#0f172a">1A. IMMUTABLE RAW ARCHIVE</text>
             <text x="16" y="45" font-size="10.5" font-weight="700" fill="#1e293b">data/raw/ (27 Files · 50.3 MB)</text>
             <text x="16" y="61" font-size="9.5" fill="#475569">USBR Natural Flow, CUL, Compacts</text>
-            <text x="16" y="77" font-size="9" font-family="JetBrains Mono, monospace" fill="#7c4318">SHA-256 verified · MANIFEST.csv</text>
+            <text x="16" y="77" font-size="9" font-family="JetBrains Mono, monospace" fill="#7c4318">Indexed in MANIFEST.csv</text>
 
             <!-- Box 1B: Scheduled GitHub Actions -->
             <rect x="8" y="110" width="206" height="86" rx="2" fill="#ffffff" stroke="#b8ae9c"/>
@@ -276,7 +313,7 @@
             <rect x="526" y="10" width="196" height="21" rx="2" fill="#ebe4d6"/>
             <text x="534" y="24" font-size="10" font-weight="800" fill="#0f172a">3A. STATIC JSON COMPILER</text>
             <text x="534" y="45" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1e293b">export_sqlite_to_json.py</text>
-            <text x="534" y="61" font-size="9.5" fill="#475569">10 JSON contracts in web/data/</text>
+            <text x="534" y="61" font-size="9.5" fill="#475569">10 static JSON files in web/data/</text>
             <text x="534" y="77" font-size="9" font-family="JetBrains Mono, monospace" fill="#475569">Pure SQL-to-JSON (0 HTTP calls)</text>
 
             <!-- Box 3B: Executed Research Notebook -->
@@ -313,7 +350,7 @@
           <div class="p-3 bg-stone-50 border border-stone-300/80 rounded-[2px] space-y-1.5">
             <div class="flex items-center justify-between">
               <strong class="text-slate-900 font-mono text-xs">stations &amp; rbi_flashiness</strong>
-              <span class="flow-badge bg-sky-100 text-sky-800">92 / 74 Rows</span>
+              <span class="flow-badge bg-sky-100 text-sky-800">4 Tables</span>
             </div>
             <p class="text-[11px] text-slate-600">
               Metadata and live telemetry for 92 monitoring facilities plus true daily Water Years 2016–2025 Richards–Baker Flashiness Index (RBI) for 74 USGS stations.
@@ -326,7 +363,7 @@
           <div class="p-3 bg-stone-50 border border-stone-300/80 rounded-[2px] space-y-1.5">
             <div class="flex items-center justify-between">
               <strong class="text-slate-900 font-mono text-xs">reservoirs &amp; history</strong>
-              <span class="flow-badge bg-blue-100 text-blue-800">11 / 364 Rows</span>
+              <span class="flow-badge bg-blue-100 text-blue-800">3 Tables</span>
             </div>
             <p class="text-[11px] text-slate-600">
               Live storage, elevation, End-of-Month (EOM) monthly elevation matrices (364 yr-rows), and dated 1937–2026 volumetric timeline (90 rows) from USBR 17.csv/49.csv.
@@ -339,7 +376,7 @@
           <div class="p-3 bg-stone-50 border border-stone-300/80 rounded-[2px] space-y-1.5">
             <div class="flex items-center justify-between">
               <strong class="text-slate-900 font-mono text-xs">annual_lees_ferry &amp; cul</strong>
-              <span class="flow-badge bg-amber-100 text-amber-800">119 / 3,024</span>
+              <span class="flow-badge bg-amber-100 text-amber-800">3 Tables</span>
             </div>
             <p class="text-[11px] text-slate-600">
               USBR Lees Ferry Natural Flow (WY 1906–2024; 103 Compact years 1922–2024) plus parsed Upper &amp; Lower Basin CUL accounting tables (CY 1971–2024).
@@ -352,10 +389,10 @@
           <div class="p-3 bg-stone-50 border border-stone-300/80 rounded-[2px] space-y-1.5">
             <div class="flex items-center justify-between">
               <strong class="text-slate-900 font-mono text-xs">water_budget &amp; catalog</strong>
-              <span class="flow-badge bg-emerald-100 text-emerald-800">25 / 33 Rows</span>
+              <span class="flow-badge bg-emerald-100 text-emerald-800">3 Tables</span>
             </div>
             <p class="text-[11px] text-slate-600">
-              2000–2024 balanced water-budget DAG (25 nodes, 39 links = 14.14 MAF/yr), stacked statutory comparison, and 33 SHA-256 cataloged agency sources.
+              2000–2024 balanced water-budget flow network (25 nodes, 39 links = 14.14 MAF/yr), stacked statutory comparison, and 33 cataloged agency sources.
             </p>
             <div class="text-[10px] text-slate-500 font-mono pt-1 border-t border-stone-200">
               Tables: water_budget_nodes (25), water_budget_links (39), source_catalog (33)
@@ -365,7 +402,7 @@
 
         <!-- Static JSON Export Contracts -->
         <div class="mt-4 pt-3 border-t border-stone-200">
-          <h4 class="font-bold text-slate-900 mb-2">The 10 SQLite-Compiled Static JSON Contracts (<code class="inline-code">scripts/export_sqlite_to_json.py</code>)</h4>
+          <h4 class="font-bold text-slate-900 mb-2">The 10 Exported Static JSON Files (<code class="inline-code">scripts/export_sqlite_to_json.py</code>)</h4>
           <p class="text-slate-600 mb-3">
             A pure SQL-to-JSON exporter reads solely from SQLite (zero HTTP requests) to build all non-GeoJSON payloads in <code class="inline-code">web/data/</code> alongside static NHDPlus cartographic GeoJSONs:
           </p>
@@ -376,7 +413,7 @@
             </div>
             <div class="p-2 bg-white border border-stone-200 rounded-[2px]">
               <strong class="text-slate-900 block font-mono">water_budget.json</strong>
-              <span class="text-slate-500">2000–2024 USBR CUL Sankey DAG &amp; statutory comparison.</span>
+              <span class="text-slate-500">2000–2024 USBR CUL Sankey flow network &amp; statutory comparison.</span>
             </div>
             <div class="p-2 bg-white border border-stone-200 rounded-[2px]">
               <strong class="text-slate-900 block font-mono">portal_historical.json</strong>
@@ -400,15 +437,15 @@
             </div>
             <div class="p-2 bg-white border border-stone-200 rounded-[2px]">
               <strong class="text-slate-900 block font-mono">provenance_registry.json</strong>
-              <span class="text-slate-500">32 cataloged datasets, sheet/row locators, URLs &amp; SHA-256 hashes.</span>
+              <span class="text-slate-500">33 cataloged agency sources, sheet/row locators &amp; official URLs.</span>
             </div>
             <div class="p-2 bg-white border border-stone-200 rounded-[2px]">
               <strong class="text-slate-900 block font-mono">replay_7d.json</strong>
-              <span class="text-slate-500">169 hourly timestamps across 70 USGS gages (SQLite-backed).</span>
+              <span class="text-slate-500">169 hourly timestamps across 70 USGS gages.</span>
             </div>
             <div class="p-2 bg-white border border-stone-200 rounded-[2px]">
               <strong class="text-slate-900 block font-mono">replay_30d.json</strong>
-              <span class="text-slate-500">361 2-hourly timestamps across 70 USGS gages (SQLite-backed).</span>
+              <span class="text-slate-500">361 2-hourly timestamps across 70 USGS gages.</span>
             </div>
           </div>
         </div>
@@ -457,64 +494,6 @@
             <p class="text-emerald-900 leading-relaxed font-semibold">
               This keeps the map and station ledger populated with recent basin data during upstream federal API outages, without requiring a backend proxy.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!-- SECTION 5: REPRODUCIBLE RESEARCH NOTEBOOKS                       -->
-    <!-- ================================================================ -->
-    <section id="sec-notebooks" class="method-card p-5 md:p-6 scroll-mt-6">
-      <div class="border-b border-stone-200 pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-[1px] bg-indigo-700"></span>
-          <h2 class="text-base md:text-lg font-black text-slate-900 tracking-tight">5. Reproducible Research Notebook (Jupyter)</h2>
-        </div>
-        <p class="text-xs text-slate-500 mt-0.5">Complete analytical workflow in a single executable notebook</p>
-      </div>
-
-      <div class="space-y-4 text-xs">
-        <div class="p-4 bg-[#f7f4ee] border border-[#cfc8ba] rounded-[2px] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div class="mb-1">
-              <strong class="text-sm font-black text-slate-900">colorado_river_analysis.ipynb</strong>
-            </div>
-            <p class="text-slate-600 max-w-3xl leading-relaxed">
-              Single self-contained notebook covering geospatial topology, live USGS streamflow ingestion, SQLite analytics, 104-year Compact accounting, reservoir storage depletion, tributary travel times, and Richards-Baker Flashiness regimes.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <a href="notebooks/colorado_river_analysis.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#2b5c8f] hover:bg-[#1e436a] text-white font-bold rounded-[2px] transition shadow-xs">
-              View Rendered HTML ↗
-            </a>
-            <a href="notebooks/colorado_river_analysis.ipynb" download class="px-2.5 py-1.5 bg-white hover:bg-stone-100 text-slate-800 border border-stone-300 font-semibold rounded-[2px] transition">
-              Download .ipynb
-            </a>
-            <a href="ai_complete_prompt_archive.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-[#b8ae9c] font-semibold rounded-[2px] transition">
-              AI Prompt Archive ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-3 bg-[#faf8f4] border border-[#e2dcd0] rounded-[2px]">
-            <div class="font-bold text-slate-900 mb-1">Sections 1–4: Topology, Live Telemetry &amp; SQLite</div>
-            <ul class="text-[11px] text-slate-600 space-y-1 list-disc list-inside">
-              <li>Dimensional framework (<code class="inline-code">cfs</code> vs. <code class="inline-code">MAF/yr</code>) &amp; confluence rules</li>
-              <li><code class="inline-code">river_network.json</code> topology &amp; Cataract Canyon re-emergence</li>
-              <li>Live USGS NWIS Lees Ferry ingestion &amp; mainstem reach deltas</li>
-              <li>SQLite schema (<code class="inline-code">data/colorado_river_basin.db</code>) &amp; Compact era queries</li>
-            </ul>
-          </div>
-          <div class="p-3 bg-[#faf8f4] border border-[#e2dcd0] rounded-[2px]">
-            <div class="font-bold text-slate-900 mb-1">Sections 5–7: Deficits, Regimes &amp; JSON Contracts</div>
-            <ul class="text-[11px] text-slate-600 space-y-1 list-disc list-inside">
-              <li>1922–2024 Compact natural flow vs. 16.5 MAF statutory claims</li>
-              <li>Major reservoir storage capacity vs. current active pool buffer</li>
-              <li>Tributary travel lag times, RBI flashiness &amp; flow regimes</li>
-              <li>Flash flood peak vs. snowmelt volume (WY 2021 case study)</li>
-            </ul>
           </div>
         </div>
       </div>

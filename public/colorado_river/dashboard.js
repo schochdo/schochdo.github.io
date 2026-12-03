@@ -121,9 +121,19 @@ function setTab(tabId) {
   } else if (tabId === 'sankey') {
     topHeader.classList.add('hidden'); // Allow full-bleed Sankey budget diagram
     document.getElementById('section-sankey').classList.remove('hidden');
+    const sIframe = document.getElementById('iframe-sankey');
+    if (sIframe && sIframe.contentWindow) {
+      const notifySankey = () => { try { sIframe.contentWindow.dispatchEvent(new Event('resize')); } catch (_) {} };
+      requestAnimationFrame(notifySankey);
+      setTimeout(notifySankey, 60);
+    }
   } else if (tabId === 'pipeline') {
     topHeader.classList.add('hidden'); // Allow full-bleed geographic transit schematic
     document.getElementById('section-pipeline').classList.remove('hidden');
+    const pIframe = document.getElementById('iframe-pipeline');
+    if (pIframe && pIframe.contentWindow) {
+      requestAnimationFrame(() => { try { pIframe.contentWindow.dispatchEvent(new Event('resize')); } catch (_) {} });
+    }
   } else if (tabId === 'reservoirs') {
     topHeader.classList.add('hidden'); // Dedicated full-bleed historical charts
     document.getElementById('section-reservoirs').classList.remove('hidden');

@@ -71,18 +71,18 @@
           <h1 class="text-lg md:text-xl font-black text-slate-900 tracking-tight leading-none">
             Gages
           </h1>
-          <p class="text-[10.5px] text-slate-500 mt-0.5">Latest 6-hour telemetry snapshot (observation time per row) · Flashiness (RBI) computed over Water Years 2016–2025</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Live USGS gages &amp; CDSS tunnels (15m–1h telemetry) · USBR reservoirs/dams (6h snapshot / daily EOD) · CAP &amp; Morelos canals (monthly USGS) · RBI over WY 2016–2025</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="refresh-btn" onclick="fetchData()" title="Reloads the latest 6-hour automated USGS/USBR/CDSS snapshot" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-white hover:bg-stone-100 text-slate-800 text-xs font-semibold border border-stone-300 transition">
+        <button id="refresh-btn" onclick="fetchData(true)" title="Queries live USGS NWIS gages and Colorado CDSS tunnels directly in the browser; USBR stations use the latest 6-hour snapshot" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-white hover:bg-stone-100 text-slate-800 text-xs font-semibold border border-stone-300 transition">
           <svg id="refresh-icon" class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <polyline points="23 4 23 10 17 10"></polyline>
             <polyline points="1 20 1 14 7 14"></polyline>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
           </svg>
-          <span id="sync-label">Reload Snapshot</span>
+          <span id="sync-label">Refresh Live USGS</span>
         </button>
       </div>
     </div>
@@ -240,23 +240,21 @@
       <div class="overflow-auto flex-1 min-h-0">
         <table class="w-full text-left text-xs border-collapse data-table">
           <thead>
-            <tr class="border-b border-stone-200 text-slate-600 font-bold text-[10.5px] uppercase tracking-wider">
+            <tr class="border-b border-stone-200 text-slate-600 font-bold text-[10.5px] uppercase tracking-wider whitespace-nowrap">
               <th class="px-2.5 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('name')">Station / Facility ↕</th>
               <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('id')">Station ID ↕</th>
-              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('tier_rank')">Hierarchy / Status ↕</th>
-              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('type')">Type ↕</th>
-              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('groupName')">Reach ↕</th>
+              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('tier_rank')">Role / Type ↕</th>
               <th class="px-2.5 py-2 text-right cursor-pointer hover:text-slate-900" onclick="sortTable('reading_num')">Live Flow / Vol ↕</th>
               <th class="px-2 py-2">Flow Health</th>
               <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('rbi_sort')" title="10-year Richards–Baker Flashiness Index from USGS daily discharge (Water Years 2016–2025)">Flashiness (RBI) ↕</th>
               <th class="px-2.5 py-2">Purpose / Notes</th>
-              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('timestamp')">Timestamp ↕</th>
+              <th class="px-2 py-2 cursor-pointer hover:text-slate-900" onclick="sortTable('timestamp')">Updated ↕</th>
               <th class="px-2 py-2 text-center">Map</th>
             </tr>
           </thead>
           <tbody id="telemetry-rows" class="divide-y divide-stone-200/70">
             <tr>
-              <td colspan="11" class="text-center py-12 text-slate-400">Loading hydrologic monitoring network...</td>
+              <td colspan="9" class="text-center py-12 text-slate-400">Loading hydrologic monitoring network...</td>
             </tr>
           </tbody>
         </table>
@@ -267,7 +265,7 @@
 
   <!-- Sticky Footer Domain Note -->
   <footer class="bg-white border-t border-stone-200 px-6 py-3 text-xs text-slate-500 text-center">
-    Data Sources: <a href="https://waterservices.usgs.gov/nwis/iv/?format=rdb&amp;sites=09380000&amp;parameterCd=00060" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">USGS Water Services IV API (#09380000 sample; click any Station ID above for its exact gage page) ↗</a>, <a href="https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeseriesday/?format=json&amp;abbrev=ADATUNCO&amp;startDate=01%2F01%2F2022&amp;endDate=12%2F31%2F2024" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">CDSS REST API v2 ↗</a>, and <a href="https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">USBR River Operations Teletype ↗</a>. Streamflow reported in cubic feet per second (cfs); reservoir storage reported in acre-feet (AF). Flashiness (RBI) computed over Water Years 2016–2025 USGS daily discharge.
+    Data Sources: <a href="https://waterservices.usgs.gov/nwis/iv/?format=rdb&amp;sites=09380000&amp;parameterCd=00060" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">USGS Water Services IV API (#09380000 sample; click any Station ID above for its exact gage page) ↗</a>, <a href="https://dwr.state.co.us/Rest/GET/Help" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">CDSS REST API v2 Docs ↗</a>, and <a href="https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">USBR River Operations Teletype ↗</a>. Streamflow reported in cubic feet per second (cfs); reservoir storage reported in acre-feet (AF). Flashiness (RBI) computed over Water Years 2016–2025 USGS daily discharge.
   </footer>
 
   <script>
@@ -583,9 +581,93 @@
       return `<span class="text-[10.5px] text-slate-500 font-medium whitespace-nowrap">${node.regime || 'Storage Buffer'}</span>`;
     }
 
-    async function fetchData() {
+    async function overlayLiveUsgs(metrics) {
+      const usgsIds = [
+        ...(metrics.streamflows || []).map(s => String(s.id)),
+        ...(metrics.canals || []).map(c => String(c.id))
+      ].filter(id => /^\d{8}$/.test(id) && id !== '09424150' && id !== '09426650' && id !== '09522000');
+
+      const chunks = [];
+      for (let i = 0; i < usgsIds.length; i += 25) {
+        chunks.push(usgsIds.slice(i, i + 25).join(','));
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      try {
+        const usgsPromise = Promise.all(chunks.map(async (chunk) => {
+          const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${chunk}&parameterCd=00060&siteStatus=all`;
+          const res = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: controller.signal });
+          if (!res.ok) throw new Error(`USGS HTTP ${res.status}`);
+          return res.json();
+        }));
+        const cdssUrl = 'https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev=ADATUNCO,BOUTUNCO,MOFTUNCO,ROBTUNCO';
+        const cdssPromise = fetch(cdssUrl, { headers: { 'Accept': 'application/json' }, signal: controller.signal })
+          .then(res => (res.ok ? res.json() : null))
+          .catch(() => null);
+
+        const [responses, cdssData] = await Promise.all([usgsPromise, cdssPromise]);
+        clearTimeout(timeoutId);
+
+        const liveById = {};
+        for (const payload of responses) {
+          for (const ts of (payload?.value?.timeSeries || [])) {
+            const code = ts.sourceInfo?.siteCode?.[0]?.value;
+            const vals = ts.values?.[0]?.value;
+            if (!code || !vals || !vals.length) continue;
+            const latest = vals[vals.length - 1];
+            const val = parseFloat(latest.value);
+            if (!Number.isNaN(val) && val >= 0) {
+              const ageHours = (Date.now() - new Date(latest.dateTime).getTime()) / (1000 * 3600);
+              liveById[code] = {
+                flow_cfs: val,
+                timestamp: latest.dateTime,
+                age_hours: Math.round(ageHours * 10) / 10,
+                data_status: ageHours <= 6 ? 'live' : (ageHours <= 72 ? 'daily' : 'delayed')
+              };
+            }
+          }
+        }
+
+        for (const row of (cdssData?.ResultList || [])) {
+          if (row.parameter !== 'DISCHRG' || row.measValue == null) continue;
+          const val = parseFloat(row.measValue);
+          if (!Number.isNaN(val) && val >= 0 && row.abbrev) {
+            const tsStr = row.measDateTime || new Date().toISOString();
+            const ageHours = (Date.now() - new Date(tsStr).getTime()) / (1000 * 3600);
+            liveById[String(row.abbrev)] = {
+              flow_cfs: Math.round(val * 10) / 10,
+              timestamp: tsStr,
+              age_hours: Math.round(ageHours * 10) / 10,
+              data_status: ageHours <= 6 ? 'live' : 'daily'
+            };
+          }
+        }
+
+        let updated = 0;
+        for (const arr of [metrics.streamflows || [], metrics.canals || [], metrics.tunnels || []]) {
+          for (const item of arr) {
+            const live = liveById[String(item.id)];
+            if (live) {
+              item.flow_cfs = live.flow_cfs;
+              item.timestamp = live.timestamp;
+              item.age_hours = live.age_hours;
+              item.data_status = live.data_status;
+              updated++;
+            }
+          }
+        }
+        return updated;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.warn('Live USGS overlay skipped:', err.message);
+        return 0;
+      }
+    }
+
+    async function fetchData(forceLive = false) {
       const syncLabel = document.getElementById('sync-label');
-      syncLabel.textContent = 'Reloading...';
+      syncLabel.textContent = forceLive ? 'Querying Live USGS...' : 'Loading...';
       try {
         const [metricsRes, normalsRes, hierarchyRes] = await Promise.all([
           fetch('./data/latest_metrics.json?t=' + Date.now()),
@@ -606,8 +688,18 @@
         updateKpis(metrics);
         applyFilters();
 
-        const ts = formatTimestamp(metrics.fetched_at);
-        syncLabel.textContent = `Snapshot: ${ts} (6h)`;
+        const snapTs = formatTimestamp(metrics.fetched_at);
+        syncLabel.textContent = 'Syncing Live USGS...';
+        const liveCount = await overlayLiveUsgs(metrics);
+        if (liveCount > 0) {
+          buildNodeList(metrics);
+          updateKpis(metrics);
+          applyFilters();
+          const nowTs = formatTimestamp(new Date().toISOString());
+          syncLabel.textContent = `Live USGS (${liveCount}) · ${nowTs}`;
+        } else {
+          syncLabel.textContent = `Snapshot: ${snapTs} (6h)`;
+        }
       } catch (err) {
         console.error('Error fetching data:', err);
         syncLabel.textContent = 'Reload Failed';
@@ -731,13 +823,13 @@
           : '';
         const readingStr = isOffline
           ? (isDiscontinued
-              ? `<span class="text-slate-600 font-semibold">Discontinued</span> <span class="text-[10px] text-slate-400 font-normal">(2022)</span>`
+              ? `<span class="text-slate-600 font-semibold">Discontinued</span> <span class="text-[10px] text-slate-500 font-normal">(~1,298 cfs est. avg)</span>`
               : `<span class="text-rose-600 font-semibold">Offline</span>`)
           : `${c.flow_cfs.toLocaleString()} cfs${isDelayed ? ` <span class="text-[10px] text-amber-700 font-semibold">(Monthly${shortMd ? ' · ' + shortMd : ''})</span>` : ''}`;
 
         let noteText = c.destination || "Lower Basin Conveyance Canal";
         if (isOffline && isDiscontinued) {
-          noteText = `Gage discontinued by USGS in Sep 2022 (Last: ${formatTimestamp(c.timestamp)})`;
+          noteText = `Live USGS gage discontinued Sep 2022 · ~1,298 cfs estimated annual avg (0.94 MAF/yr, 2000–2024 USBR)`;
         } else if (isOffline) {
           noteText = `Telemetry Offline (Last: ${formatTimestamp(c.timestamp)})`;
         } else if (isDelayed) {
@@ -966,11 +1058,12 @@
         `;
       }
 
+      const showReachSub = (viewMode === 'flat' || activeCategory !== 'all');
       return `
         <tr class="hover:bg-sky-50/50 transition cursor-default">
-          <td class="px-2.5 py-2 font-medium text-slate-900 leading-tight">
-            ${node.name}
-            ${portalLink}
+          <td class="px-2.5 py-2 font-medium text-slate-900 leading-snug">
+            <div>${node.name}${portalLink}</div>
+            ${showReachSub ? `<div class="text-[10px] text-slate-400 font-normal mt-0.5">${node.groupName}</div>` : ''}
           </td>
           <td class="px-2 py-2 tabular-nums text-slate-600 text-[11px] whitespace-nowrap">
             ${node.id}
@@ -979,12 +1072,6 @@
             <span class="inline-flex items-center text-[10px] px-2 py-0.5 rounded border ${getTierBadgeClass(node.tier_code)}">
               ${node.tier_label}
             </span>
-          </td>
-          <td class="px-2 py-2 whitespace-nowrap">
-            <span class="type-pill ${node.type}">${node.type.replace('_', ' ')}</span>
-          </td>
-          <td class="px-2 py-2 text-slate-600 whitespace-nowrap text-[11px]">
-            ${node.groupName}
           </td>
           <td class="px-2.5 py-2 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums text-[12px]">
             ${node.reading}
@@ -995,7 +1082,7 @@
           <td class="px-2 py-2 whitespace-nowrap">
             ${renderFlashinessCell(node)}
           </td>
-          <td class="px-2.5 py-2 text-slate-500 text-[11px] leading-snug max-w-[200px] truncate hover:whitespace-normal" title="${node.notes}">
+          <td class="px-2.5 py-2 text-slate-500 text-[11px] leading-snug max-w-[230px] truncate hover:whitespace-normal" title="${node.notes}">
             ${node.notes}
           </td>
           <td class="px-2 py-2 text-slate-500 text-[11px] whitespace-nowrap tabular-nums">
@@ -1016,7 +1103,7 @@
       document.getElementById('total-count').textContent = allNodes.length;
 
       if (nodes.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="11" class="text-center py-8 text-slate-400">No stations match the current filter criteria.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-8 text-slate-400">No stations match the current filter criteria.</td></tr>`;
         return;
       }
 
@@ -1043,7 +1130,7 @@
 
         html += `
           <tr class="${group.bgColor} border-y border-stone-200">
-            <td colspan="11" class="px-2.5 py-1.5">
+            <td colspan="9" class="px-2.5 py-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full ${group.dotColor}"></span>
@@ -1157,7 +1244,7 @@
       <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
         <div>
           <h2 class="text-base font-bold text-slate-900">Colorado River Basin Facility Database: Data Dictionary &amp; Schema</h2>
-          <p class="text-xs text-slate-500">Technical entity specifications, measurement units, and authoritative data provenance</p>
+          <p class="text-xs text-slate-500">Entity specifications, measurement units, and data sources</p>
         </div>
         <button onclick="closeSchemaModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold p-1">✕</button>
       </div>

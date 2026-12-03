@@ -32,6 +32,20 @@
       overflow-x: hidden;
       padding: 10px 14px;
     }
+    @media (min-width: 1024px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .pipe-fill-col:not(.hidden) {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+    }
 
     /* River & Diversion Flow Lines */
     .river-path {
@@ -238,9 +252,9 @@
   </style>
 </head>
 <body>
-  <div class="w-full space-y-3">
+  <div class="pipe-fill-col w-full gap-2.5">
     <!-- Top Header & Sub-Tab Switcher Navigation -->
-    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-300">
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-300 shrink-0">
       <div>
         <h1 class="text-lg md:text-xl font-black text-slate-900 tracking-tight leading-none">
           Colorado River Flow Schematic &amp; Profile
@@ -264,10 +278,10 @@
     <!-- ================================================================= -->
     <!-- VIEW 1: RIVER NETWORK SCHEMATIC                                    -->
     <!-- ================================================================= -->
-    <div id="view-schematic" class="space-y-2.5">
+    <div id="view-schematic" class="pipe-fill-col gap-2">
       <!-- River Network Schematic SVG Container -->
-      <div id="schematic-svg-wrap" class="relative bg-white rounded-xs border border-stone-300 shadow-md overflow-hidden p-3">
-        <svg id="canvas" viewBox="0 0 1280 860" preserveAspectRatio="xMidYMid meet" style="max-height: calc(100vh - 148px);" class="w-full h-auto mx-auto block select-none">
+      <div id="schematic-svg-wrap" class="relative bg-white rounded-xs border border-stone-300 shadow-md overflow-hidden p-2.5 lg:flex-1 lg:min-h-0 lg:flex lg:items-center lg:justify-center">
+        <svg id="canvas" viewBox="0 0 1280 860" preserveAspectRatio="xMidYMid meet" class="w-full h-auto lg:h-full lg:max-h-full mx-auto block select-none">
           <defs>
             <!-- Gradients -->
             <linearGradient id="mainstemGrad" x1="100%" y1="0%" x2="0%" y2="100%">
@@ -625,7 +639,7 @@
 
           <!-- 6. Compact Legend Box -->
           <g id="legend-box" transform="translate(20, 18)">
-            <rect x="0" y="0" width="265" height="170" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="drop-shadow(0 3px 12px rgba(15, 23, 42, 0.05))" />
+            <rect x="0" y="0" width="265" height="136" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="drop-shadow(0 3px 12px rgba(15, 23, 42, 0.05))" />
             <text x="14" y="19" fill="#0f172a" font-size="13" font-weight="900" letter-spacing="0.04em">Legend</text>
             <text x="14" y="35" fill="#64748b" font-size="11" font-weight="700" letter-spacing="0.02em">FLOW WIDTHS &amp; RESERVOIR POOLS</text>
             
@@ -644,14 +658,13 @@
             <line x1="14" y1="118" x2="44" y2="118" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="butt" marker-end="url(#arrow-loss)" />
             <text x="56" y="122" fill="#1e293b" font-size="12" font-weight="600">Reservoir Evaporation &amp; Loss</text>
 
-            <text x="14" y="143" fill="#0369a1" font-size="11" font-weight="700">Scaling: Width = 2.0 + 5.5 &times; &radic;MAF</text>
-            <text x="14" y="159" fill="#0f766e" font-size="11" font-weight="600">Balance: Mainstem + Tribs &minus; Divs &minus; Evap</text>
+
           </g>
         </svg>
       </div>
 
       <!-- Schematic Data Sources Provenance Strip -->
-      <div class="flex flex-wrap items-center justify-between text-[12px] text-stone-500 bg-white border border-stone-300 rounded-xs px-3.5 py-2 shadow-xs gap-2">
+      <div class="flex flex-wrap items-center justify-between text-[12px] text-stone-500 bg-white border border-stone-300 rounded-xs px-3.5 py-2 shadow-xs gap-2 shrink-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="font-bold text-slate-700">Data Sources:</span>
           <a href="https://waterservices.usgs.gov/nwis/iv/?format=rdb&amp;sites=09380000&amp;parameterCd=00060" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USGS Live Discharge IV (#09380000) ↗</a>,
@@ -659,17 +672,17 @@
           <a href="https://www.usbr.gov/uc/DocLibrary/Reports/ConsumptiveUsesLosses/20251201-UpperColoradoCUL1971-2025_v24.5_MajorTribSummary-DataSummariesFigures.xlsx" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USBR Upper CUL XLSX ↗</a>,
           <a href="https://www.usbr.gov/lc/region/g4000/4200Rpts/CULReport/1971-2024%20Lower%20Colorado%20River%20System%20CUL%20Data.xlsx" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USBR Lower CUL XLSX ↗</a>
         </div>
-        <span class="text-[11px] text-stone-600"><strong>Temporal scope:</strong> Reference annual MAF/yr line widths; hover tooltips overlay latest 6-hour telemetry snapshot.</span>
+        <span class="text-[11px] text-stone-600"><strong>Temporal scope:</strong> Reference annual MAF/yr line widths; hover tooltips overlay latest 6-hour telemetry snapshot. · <span class="font-mono text-[10px] text-stone-400">Custom SVG</span></span>
       </div>
     </div>
 
     <!-- ================================================================= -->
     <!-- VIEW 2: LONGITUDINAL ELEVATION PROFILE (1,400+ MILES)              -->
     <!-- ================================================================= -->
-    <div id="view-elevation" class="hidden space-y-2.5">
+    <div id="view-elevation" class="hidden pipe-fill-col gap-2">
       <!-- Main Profile SVG Canvas Container -->
-      <div id="profile-svg-wrap" class="relative bg-white border border-stone-300 rounded-xs p-3 shadow-md overflow-hidden">
-        <svg id="profile-svg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid meet" style="max-height: calc(100vh - 148px);" class="w-full h-auto mx-auto select-none block">
+      <div id="profile-svg-wrap" class="relative bg-white border border-stone-300 rounded-xs p-2.5 shadow-md overflow-hidden lg:flex-1 lg:min-h-0 lg:flex lg:items-center lg:justify-center">
+        <svg id="profile-svg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid meet" class="w-full h-auto lg:h-full lg:max-h-full mx-auto select-none block">
           <defs>
             <linearGradient id="sky-grid-grad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0284c7" stop-opacity="0.08"/>
@@ -1071,14 +1084,14 @@
       </div>
 
       <!-- Elevation Profile Data Sources Provenance Strip -->
-      <div class="flex flex-wrap items-center justify-between text-[12px] text-stone-500 bg-white border border-stone-300 rounded-xs px-3.5 py-2 shadow-xs gap-2">
+      <div class="flex flex-wrap items-center justify-between text-[12px] text-stone-500 bg-white border border-stone-300 rounded-xs px-3.5 py-2 shadow-xs gap-2 shrink-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="font-bold text-slate-700">Data Sources:</span>
           <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USGS 3D Elevation Program (3DEP) ↗</a>,
           <a href="https://www.usbr.gov/uc/water/hydrodata/reservoir_data/919/dashboard.html" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USBR Powell Dashboard (919) ↗</a>,
           <a href="https://www.usbr.gov/lc/region/g4000/hourly/mead-elv.html" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900 underline font-semibold">USBR Mead Elevation Table ↗</a>
         </div>
-        <span class="text-[11px] text-stone-600"><strong>Temporal scope:</strong> Static USGS 3DEP river-mile profile with historical reference tributary averages &amp; Nov 2026 reservoir levels.</span>
+        <span class="text-[11px] text-stone-600"><strong>Temporal scope:</strong> Static USGS 3DEP river-mile profile with historical reference tributary averages &amp; Nov 2026 reservoir levels. · <span class="font-mono text-[10px] text-stone-400">Custom SVG</span></span>
       </div>
     </div>
   </div>
