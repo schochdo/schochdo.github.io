@@ -43,15 +43,14 @@
     cachedGaugesFeatures: null,
     cachedReachesFeatures: null,
 
-    // Sentinel Station IDs for pulse tracking
-    SENTINELS: {
-      SAN_JUAN: '09379500',   // San Juan River at Bluff, UT (Inflow to Powell)
-      CISCO: '09180500',      // Colorado River nr Cisco, UT (Upper Mainstem to Powell)
-      LEES_FERRY: '09380000', // Colorado River at Lees Ferry, AZ (Powell Outflow)
-      LITTLE_CO: '09402000',  // Little Colorado River at Cameron, AZ (Grand Canyon Inflow)
-      IMPERIAL: '09429500',   // Colorado River below Imperial Dam, AZ-CA (Lower Basin Mainstem)
-      GILA_DOME: '09520500'   // Gila River near Dome, AZ (Lower Basin / Border Confluence)
-    },
+    activeMode: 'corridor', // 'corridor' (Powell -> Mead wave) or 'spikes' (auto-detected basin-wide spikes)
+    activeSeries: [],       // [{ id, label, color, series }]
+    SERIES_COLORS: ['#0284c7', '#d97706', '#0f766e'],
+    CORRIDOR_STATIONS: [
+      { id: '09380000', label: 'Lees Ferry' },
+      { id: '09402500', label: 'Phantom Ranch' },
+      { id: '09404200', label: 'Diamond Creek' }
+    ],
 
     init(mapInstance, metricsData, normalsData) {
       this.map = mapInstance;
@@ -127,6 +126,16 @@
         slider.addEventListener('input', (e) => {
           this.pause();
           this.seek(parseInt(e.target.value, 10));
+        });
+      }
+      const hydroWrap = document.getElementById('replay-hydrograph-wrap');
+      if (hydroWrap) {
+        hydroWrap.addEventListener('click', (e) => {
+          if (!this.totalHours || this.totalHours < 2) return;
+          const rect = hydroWrap.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          this.pause();
+          this.seek(Math.round(frac * (this.totalHours - 1)));
         });
       }
     },
@@ -217,7 +226,123 @@
         slider.value = 0;
       }
       this._cacheBaselines();
+      this._buildActiveSeries();
+      this._renderHydrograph();
       this.seek(0);
+    },
+
+    setMode(mode) {
+      this.activeMode = mode === 'spikes' ? 'spikes' : 'corridor';
+      const btnCorr = document.getElementById('replay-mode-corridor');
+      const btnSpikes = document.getElementById('replay-mode-spikes');
+      if (btnCorr) btnCorr.classList.toggle('active', this.activeMode === 'corridor');
+      if (btnSpikes) btnSpikes.classList.toggle('active', this.activeMode === 'spikes');
+      if (this.data) {
+        this._buildActiveSeries();
+        this._renderHydrograph();
+        this._updateSentinelReadouts(this.currentIndex);
+      }
+    },
+
+    _shortStationLabel(sid) {
+      const st = this.metrics?.streamflows?.find(s => String(s.id) === String(sid));
+      if (!st || !st.name) return `#${sid}`;
+      return st.name.split(',')[0].replace(/\s*\([^)]*\)/g, '').replace(/River\s+/i, 'R. ').slice(0, 26);
+    },
+
+    _buildActiveSeries() {
+      const stations = this.data?.stations || {};
+      if (this.activeMode === 'corridor') {
+        this.activeSeries = this.CORRIDOR_STATIONS
+          .filter(c => Array.isArray(stations[c.id]))
+          .map((c, idx) => ({
+            id: c.id,
+            label: c.label,
+            color: this.SERIES_COLORS[idx % this.SERIES_COLORS.length],
+            series: stations[c.id]
+          }));
+        return;
+      }
+
+      // Auto-detect top 3 biggest relative spikes across all basin gages in the active window
+      const scored = [];
+      for (const [sid, arr] of Object.entries(stations)) {
+        if (!Array.isArray(arr) || arr.length < 4) continue;
+        const vals = arr.filter(v => v != null && Number.isFinite(Number(v)) && Number(v) >= 0).map(Number);
+        if (vals.length < 4) continue;
+        const sorted = [...vals].sort((a, b) => a - b);
+        const minV = sorted[0];
+        const maxV = sorted[sorted.length - 1];
+        const medV = sorted[Math.floor(sorted.length / 2)];
+        if (maxV < 25 || maxV - minV < 15) continue;
+        const ratio = (maxV - minV) / Math.max(medV, 10);
+        scored.push({ sid, ratio, minV, maxV });
+      }
+      scored.sort((a, b) => b.ratio - a.ratio);
+      this.activeSeries = scored.slice(0, 3).map((item, idx) => ({
+        id: item.sid,
+        label: this._shortStationLabel(item.sid),
+        color: this.SERIES_COLORS[idx % this.SERIES_COLORS.length],
+        series: stations[item.sid]
+      }));
+    },
+
+    _renderHydrograph() {
+      const svg = document.getElementById('replay-hydrograph-svg');
+      if (!svg || !this.activeSeries.length || !this.totalHours) return;
+      const W = 600, H = 68, padT = 6, padB = 6;
+      const plotH = H - padT - padB;
+      const n = this.totalHours;
+
+      // Shared Y scale for Powell -> Mead corridor (compare wave amplitudes directly);
+      // per-series normalized Y scale for Biggest Spikes (compare different-sized rivers cleanly)
+      let globalMin = Infinity, globalMax = -Infinity;
+      if (this.activeMode === 'corridor') {
+        for (const s of this.activeSeries) {
+          for (const v of s.series) {
+            if (v != null && Number.isFinite(Number(v))) {
+              if (v < globalMin) globalMin = v;
+              if (v > globalMax) globalMax = v;
+            }
+          }
+        }
+        if (!Number.isFinite(globalMin) || globalMax <= globalMin) { globalMin = 0; globalMax = 1; }
+      }
+
+      const paths = this.activeSeries.map(s => {
+        let sMin = globalMin, sMax = globalMax;
+        if (this.activeMode !== 'corridor') {
+          sMin = Infinity; sMax = -Infinity;
+          for (const v of s.series) {
+            if (v != null && Number.isFinite(Number(v))) {
+              if (v < sMin) sMin = v;
+              if (v > sMax) sMax = v;
+            }
+          }
+          if (!Number.isFinite(sMin) || sMax <= sMin) { sMin = 0; sMax = 1; }
+        }
+        const span = Math.max(1e-6, sMax - sMin);
+        let d = '';
+        for (let i = 0; i < n; i++) {
+          const v = s.series[i];
+          if (v == null || !Number.isFinite(Number(v))) continue;
+          const x = ((i / Math.max(1, n - 1)) * W).toFixed(1);
+          const y = (padT + (1 - (Number(v) - sMin) / span) * plotH).toFixed(1);
+          d += (d === '' ? 'M' : 'L') + x + ',' + y;
+        }
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.92"/>`;
+      }).join('');
+
+      const scaleNote = this.activeMode === 'corridor'
+        ? `${Math.round(globalMin).toLocaleString()}–${Math.round(globalMax).toLocaleString()} cfs`
+        : 'Normalized 0–100% per gage';
+
+      svg.innerHTML = `
+        <line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" stroke="#d6cfc2" stroke-width="0.8" stroke-dasharray="3,3"/>
+        ${paths}
+        <line id="replay-hydro-playhead" x1="0" y1="0" x2="0" y2="${H}" stroke="#0f172a" stroke-width="1.6"/>
+        <text x="${W - 6}" y="12" text-anchor="end" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">${scaleNote}</text>
+      `;
     },
 
     close() {
@@ -442,35 +567,24 @@
     },
 
     _updateSentinelReadouts(index) {
-      const stations = this.data.stations;
-      if (!stations) return;
-
-      // San Juan River at Mexican Hat (Inflow to Powell)
-      const sjEl = document.getElementById('replay-sanjuan-flow');
-      if (sjEl && stations[this.SENTINELS.SAN_JUAN]) {
-        const val = stations[this.SENTINELS.SAN_JUAN][index];
-        sjEl.textContent = val != null ? Math.round(val).toLocaleString() : '--';
+      const legend = document.getElementById('replay-series-legend');
+      if (legend && this.activeSeries.length) {
+        legend.innerHTML = this.activeSeries.map(s => {
+          const val = s.series[index];
+          const txt = val != null ? Math.round(val).toLocaleString() : '--';
+          return `<span style="display:inline-flex; align-items:center; gap:4px; color:#334155;" title="USGS #${s.id}">
+            <span style="width:8px; height:8px; border-radius:50%; background:${s.color}; display:inline-block;"></span>
+            <span>${s.label}:</span>
+            <strong style="color:#0f172a; font-variant-numeric:tabular-nums;">${txt}</strong>
+            <span style="color:#64748b; font-size:10px;">cfs</span>
+          </span>`;
+        }).join('');
       }
-
-      // Lees Ferry (Powell Outflow)
-      const lfEl = document.getElementById('replay-lees-flow');
-      if (lfEl && stations[this.SENTINELS.LEES_FERRY]) {
-        const val = stations[this.SENTINELS.LEES_FERRY][index];
-        lfEl.textContent = val != null ? Math.round(val).toLocaleString() : '--';
-      }
-
-      // Below Imperial Dam (Lower Basin mainstem post-All-American Canal)
-      const impEl = document.getElementById('replay-imperial-flow');
-      if (impEl && stations[this.SENTINELS.IMPERIAL]) {
-        const val = stations[this.SENTINELS.IMPERIAL][index];
-        impEl.textContent = val != null ? Math.round(val).toLocaleString() : '--';
-      }
-
-      // Gila River at Dome (Lower Basin tributary confluence)
-      const gilaEl = document.getElementById('replay-gila-flow');
-      if (gilaEl && stations[this.SENTINELS.GILA_DOME]) {
-        const val = stations[this.SENTINELS.GILA_DOME][index];
-        gilaEl.textContent = val != null ? Math.round(val).toLocaleString() : '--';
+      const playhead = document.getElementById('replay-hydro-playhead');
+      if (playhead && this.totalHours > 1) {
+        const x = ((index / (this.totalHours - 1)) * 600).toFixed(1);
+        playhead.setAttribute('x1', x);
+        playhead.setAttribute('x2', x);
       }
     },
 
@@ -541,14 +655,30 @@
           // Note: USBR hourly dam releases (Hoover, Davis, Parker) are not in the USGS NWIS 7D/30D archive;
           // do not substitute upstream/downstream USGS proxy gages for regulated dam reaches.
 
-          let flow = reach.properties.flow_cfs;
-          if (flowSeries && flowSeries[index] !== undefined && flowSeries[index] !== null) {
-            flow = flowSeries[index];
-          }
-
           const cat = reach.properties.category || 'mainstem';
           const rType = reach.properties.reach_type;
           const rName = reach.properties.reach || '';
+          const formula = reach.properties.flow_formula;
+
+          let flow = reach.properties.flow_cfs;
+          if (rType === 'ungaged') {
+            flow = null;
+          } else if (Array.isArray(formula) && formula.length > 0) {
+            let sum = 0;
+            let ok = true;
+            for (const [sign, sid] of formula) {
+              const sArr = stations[sid];
+              if (sArr && sArr[index] != null) {
+                sum += Number(sign) * Number(sArr[index]);
+              } else {
+                ok = false;
+                break;
+              }
+            }
+            if (ok) flow = Math.max(0, Math.round(sum * 10) / 10);
+          } else if (flowSeries && flowSeries[index] !== undefined && flowSeries[index] !== null) {
+            flow = flowSeries[index];
+          }
 
           // Recompute reach weight via sqrt(Q) hydrologic formula with vivid responsive pulse
           let weight = 2.4;
@@ -574,6 +704,10 @@
             weight = 1.8;
             healthColor = '#0369a1';
             healthLabel = 'Submerged River Channel';
+          } else if (rType === 'ungaged') {
+            weight = 2.2;
+            healthColor = '#648299';
+            healthLabel = 'Ungaged Reach';
           } else if (rType === 'canal' || rName === 'div_canal_alimentador_central') {
             healthColor = '#0284c7';
             healthLabel = '1944 Treaty Delivery';

@@ -810,27 +810,18 @@
           <button class="replay-close-btn" onclick="FlowReplayEngine.close()" title="Exit Flow Replay" aria-label="Close Flow Replay">✕</button>
         </div>
 
-        <!-- Middle Row: Hydrologic Storytelling / Sentinel Pulse Strip (Full Width, Never Clipped) -->
-        <div class="replay-sentinel-strip" id="replay-sentinel-strip">
-          <div class="sentinel-pill" title="San Juan River entering Lake Powell (Bluff, UT)">
-            <span class="sentinel-label">San Juan:</span>
-            <span class="sentinel-val"><strong id="replay-sanjuan-flow">--</strong> <span class="sentinel-unit">cfs</span></span>
+        <!-- Middle Row: Replay Focus Mode & Active Gage Readouts -->
+        <div class="replay-sentinel-strip" id="replay-sentinel-strip" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div class="replay-period-pills" style="flex-shrink:0;">
+            <button class="period-pill active" id="replay-mode-corridor" onclick="FlowReplayEngine.setMode('corridor')" title="Glen Canyon Dam hydropeaking wave (Lees Ferry → Phantom Ranch → Diamond Creek)">Powell → Mead</button>
+            <button class="period-pill" id="replay-mode-spikes" onclick="FlowReplayEngine.setMode('spikes')" title="Auto-detected biggest flow spikes across all basin gages">Biggest Spikes</button>
           </div>
-          <span class="sentinel-divider">→ Lake Powell →</span>
-          <div class="sentinel-pill" title="Regulated Glen Canyon Dam release (Lees Ferry, AZ)">
-            <span class="sentinel-label">Lees Ferry:</span>
-            <span class="sentinel-val"><strong id="replay-lees-flow">--</strong> <span class="sentinel-unit">cfs</span></span>
-          </div>
-          <span class="sentinel-divider">→ Lake Mead →</span>
-          <div class="sentinel-pill" title="Residual mainstem flow below Imperial Dam after All-American Canal diversion (AZ-CA)">
-            <span class="sentinel-label">Below Imperial:</span>
-            <span class="sentinel-val"><strong id="replay-imperial-flow">--</strong> <span class="sentinel-unit">cfs</span></span>
-          </div>
-          <span class="sentinel-divider">+ Inflow:</span>
-          <div class="sentinel-pill" title="Gila River confluence near Dome / Yuma, AZ (Lower Basin Inflow entering near Mexican Border)">
-            <span class="sentinel-label">Gila River:</span>
-            <span class="sentinel-val"><strong id="replay-gila-flow">--</strong> <span class="sentinel-unit">cfs</span></span>
-          </div>
+          <div id="replay-series-legend" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:11px;"></div>
+        </div>
+
+        <!-- Synchronized SVG Hydrograph Strip (shares horizontal time axis with scrubber) -->
+        <div id="replay-hydrograph-wrap" style="position:relative; width:100%; height:68px; margin:4px 0 2px; background:rgba(248,245,238,0.85); border:1px solid #d6cfc2; border-radius:4px; overflow:hidden; cursor:crosshair;" title="Click to scrub replay timeline">
+          <svg id="replay-hydrograph-svg" width="100%" height="68" viewBox="0 0 600 68" preserveAspectRatio="none" style="display:block; width:100%; height:68px;"></svg>
         </div>
 
         <!-- Bottom Row: Transport Controls & Scrubber Slider -->
