@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T07:17:29.386945+00:00",
+  "fetched_at": "2026-12-07T07:20:50.734645+00:00",
   "dam_releases": {
     "hoover_dam": {
       "id": "USBR_HOOVER",
@@ -70,7 +70,7 @@
       "type": "streamflow",
       "flow_cfs": 72.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 40.108319,
       "lon": -106.0041847
@@ -105,8 +105,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 25.5,
-      "timestamp": "2026-12-06T23:00:00.000-07:00",
-      "age_hours": 1.3,
+      "timestamp": "2026-12-07T00:00:00.000-07:00",
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 39.56665329,
       "lon": -106.0494632
@@ -118,7 +118,7 @@
       "type": "streamflow",
       "flow_cfs": 63.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.625556,
       "lon": -106.065833
@@ -142,7 +142,7 @@
       "type": "streamflow",
       "flow_cfs": 209.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.036667,
       "lon": -106.439444
@@ -154,7 +154,7 @@
       "type": "streamflow",
       "flow_cfs": 120.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.64942954,
       "lon": -106.9536554
@@ -178,7 +178,7 @@
       "type": "streamflow",
       "flow_cfs": 39.3,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.36554075,
       "lon": -106.8255948
@@ -190,7 +190,7 @@
       "type": "streamflow",
       "flow_cfs": 410.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.54666667,
       "lon": -107.33083333
@@ -202,7 +202,7 @@
       "type": "streamflow",
       "flow_cfs": 829.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.5549819,
       "lon": -107.337554
@@ -226,7 +226,7 @@
       "type": "streamflow",
       "flow_cfs": 267.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.54193567,
       "lon": -106.9497661
@@ -250,7 +250,7 @@
       "type": "streamflow",
       "flow_cfs": 362.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.74194444,
       "lon": -108.08041667
@@ -274,7 +274,7 @@
       "type": "streamflow",
       "flow_cfs": 2370.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.132742,
       "lon": -109.027075
@@ -286,7 +286,7 @@
       "type": "streamflow",
       "flow_cfs": 237.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 37.47249579,
       "lon": -108.49760047
@@ -298,7 +298,7 @@
       "type": "streamflow",
       "flow_cfs": 46.3,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.3102675,
       "lon": -108.8853805
@@ -394,7 +394,7 @@
       "type": "streamflow",
       "flow_cfs": 239.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.50273085,
       "lon": -108.0334482
@@ -406,7 +406,7 @@
       "type": "streamflow",
       "flow_cfs": 95.6,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.54901667,
       "lon": -108.42432222
@@ -418,7 +418,7 @@
       "type": "streamflow",
       "flow_cfs": 359.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.45161747,
       "lon": -108.52512937
@@ -453,8 +453,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 596.0,
-      "timestamp": "2026-12-06T23:00:00.000-07:00",
-      "age_hours": 1.3,
+      "timestamp": "2026-12-07T00:00:00.000-07:00",
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 40.21027778,
       "lon": -109.7813889
@@ -478,7 +478,7 @@
       "type": "streamflow",
       "flow_cfs": 299.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.97885629,
       "lon": -109.1787269
@@ -548,9 +548,9 @@
       "name": "San Juan River at Pagosa Springs, CO (Headwaters)",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 232.0,
-      "timestamp": "2026-12-06T23:00:00.000-07:00",
-      "age_hours": 1.3,
+      "flow_cfs": 225.0,
+      "timestamp": "2026-12-07T00:00:00.000-07:00",
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 37.26552778,
       "lon": -107.011
@@ -562,7 +562,7 @@
       "type": "streamflow",
       "flow_cfs": 468.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.80188889,
       "lon": -107.6986389
@@ -646,7 +646,7 @@
       "type": "streamflow",
       "flow_cfs": 9.03,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 34.31502222,
       "lon": -109.36233056
@@ -658,7 +658,7 @@
       "type": "streamflow",
       "flow_cfs": 1340.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 35.9263819,
       "lon": -111.5673682
@@ -670,7 +670,7 @@
       "type": "streamflow",
       "flow_cfs": 7820.0,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.10137176,
       "lon": -112.0862795
@@ -694,7 +694,7 @@
       "type": "streamflow",
       "flow_cfs": 71.7,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.30581618,
       "lon": -112.761305
@@ -730,7 +730,7 @@
       "type": "streamflow",
       "flow_cfs": 382.0,
       "timestamp": "2026-12-06T23:05:00.000-08:00",
-      "age_hours": 0.2,
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 36.8916437,
       "lon": -113.9244098
@@ -778,7 +778,7 @@
       "type": "streamflow",
       "flow_cfs": 1380.0,
       "timestamp": "2026-12-06T15:45:00.000-07:00",
-      "age_hours": 8.5,
+      "age_hours": 8.6,
       "data_status": "daily",
       "lat": 32.86758333,
       "lon": -114.472111
@@ -802,7 +802,7 @@
       "type": "streamflow",
       "flow_cfs": 81.4,
       "timestamp": "2026-12-06T23:15:00.000-07:00",
-      "age_hours": 1.0,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 33.16934444,
       "lon": -110.5314583
@@ -838,7 +838,7 @@
       "type": "streamflow",
       "flow_cfs": 4400.0,
       "timestamp": "2026-12-06T23:45:00.000-07:00",
-      "age_hours": 0.5,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 33.61916667,
       "lon": -110.92208333
@@ -849,8 +849,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 916.0,
-      "timestamp": "2026-12-06T23:00:00.000-07:00",
-      "age_hours": 1.3,
+      "timestamp": "2026-12-07T00:00:00.000-07:00",
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 33.55284137,
       "lon": -111.57654306
@@ -873,7 +873,7 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 3620.0,
-      "timestamp": "2026-12-07T00:05:00.000-07:00",
+      "timestamp": "2026-12-07T00:10:00.000-07:00",
       "age_hours": 0.2,
       "data_status": "live",
       "lat": 33.808289,
@@ -886,7 +886,7 @@
       "type": "streamflow",
       "flow_cfs": 5100.0,
       "timestamp": "2026-12-07T00:05:00.000-07:00",
-      "age_hours": 0.2,
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 33.5586557,
       "lon": -111.6693043
@@ -1266,11 +1266,11 @@
       "operator": "USBR",
       "elevation_ft": 7836.7,
       "feet_below_full": 113.3,
-      "storage_af": 19750.0,
+      "storage_af": 19754.0,
       "capacity_af": 153639.0,
       "capacity_pct": 12.9,
       "role": "West Slope Compensatory Storage (C-BT Replacement)",
-      "timestamp": "2026-12-06T22:00:00",
+      "timestamp": "2026-12-06T23:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 39.8783,
@@ -1299,7 +1299,7 @@
     }
   ],
   "validation": {
-    "timestamp": "2026-12-07T07:17:29.374052+00:00",
+    "timestamp": "2026-12-07T07:20:50.721907+00:00",
     "overall_status": "VALID",
     "stale_stations": [
       {
@@ -1486,7 +1486,7 @@
         "hist_ratio": 0.8780487804878049,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:45:00.000-07:00",
-        "age_hours": 0.5,
+        "age_hours": 0.6,
         "data_status": "live",
         "delta_cfs": null,
         "delta_pct": null,
@@ -1501,7 +1501,7 @@
         "hist_ratio": 0.8780487804878049,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:45:00.000-07:00",
-        "age_hours": 0.5,
+        "age_hours": 0.6,
         "data_status": "live",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
@@ -1516,7 +1516,7 @@
         "hist_ratio": 0.3935969868173258,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:15:00.000-07:00",
-        "age_hours": 1.0,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": 137.0,
         "delta_pct": 190.27777777777777,
@@ -1561,7 +1561,7 @@
         "hist_ratio": 0.6790830945558739,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:45:00.000-07:00",
-        "age_hours": 0.5,
+        "age_hours": 0.6,
         "data_status": "live",
         "delta_cfs": 1330.0,
         "delta_pct": 127.88461538461537,
@@ -1621,7 +1621,7 @@
         "hist_ratio": 0.7308411214953271,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:15:00.000-07:00",
-        "age_hours": 1.0,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": 1440.0,
         "delta_pct": 22.570532915360502,
@@ -1636,7 +1636,7 @@
         "hist_ratio": 0.7308411214953271,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T23:15:00.000-07:00",
-        "age_hours": 1.0,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
@@ -1726,7 +1726,7 @@
         "hist_ratio": 3.23943661971831,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T15:45:00.000-07:00",
-        "age_hours": 8.5,
+        "age_hours": 8.6,
         "data_status": "daily",
         "delta_cfs": -450.0,
         "delta_pct": -24.59016393442623,
@@ -1741,7 +1741,7 @@
         "hist_ratio": 3.23943661971831,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-06T15:45:00.000-07:00",
-        "age_hours": 8.5,
+        "age_hours": 8.6,
         "data_status": "daily",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
