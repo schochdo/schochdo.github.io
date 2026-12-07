@@ -4829,22 +4829,8 @@ function renderMetrics(metrics) {
     });
   });
 
-  (metrics.reservoirs || []).forEach(r => {
-    allStationFeatures.push({
-      type: 'Feature',
-      properties: {
-        id: r.id,
-        name: r.name,
-        station_type: 'reservoir',
-        type_label: 'Storage Reservoir Station',
-        storage_af: r.storage_af,
-        capacity_pct: r.capacity_pct,
-        elevation_ft: r.elevation_ft,
-        timestamp: r.timestamp
-      },
-      geometry: { type: 'Point', coordinates: [r.lon, r.lat] }
-    });
-  });
+  // Reservoir polygons (lakes-fill) natively handle hover & click popups with full storage,
+  // elevation, capacity, and portal links — no redundant red station dots on open water.
 
   // Verified open-water coordinates inside each reservoir polygon (well clear of concrete dam walls)
   const RESERVOIR_POOL_COORDS = {

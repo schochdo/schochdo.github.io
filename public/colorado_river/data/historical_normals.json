@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T06:53:18.698203+00:00",
+  "fetched_at": "2026-12-07T07:17:02.954373+00:00",
   "description": "USGS historical daily-mean streamflow (cfs) keyed by site_no -> MM-DD, with per-gage Period of Record metadata",
   "site_meta": {
     "09010500": {
