@@ -1163,13 +1163,15 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
 
       tunnelFeats.forEach(t => {
         const metric = cachedMetrics?.tunnels?.find(m => m.id === t.id);
-        const flow = metric ? metric.flow_cfs : (t.flow_cfs || 0);
+        const hasLive = Boolean(metric);
+        const flow = hasLive ? metric.flow_cfs : (t.flow_cfs ?? null);
         const cap = t.capacity_cfs || (t.id === 'MOFTUNCO' ? 1280 : (t.id === 'BOUTUNCO' ? 945 : 1020));
 
         tunnelLineFeats.push({
           type: 'Feature',
           properties: {
             ...t,
+            has_live_telemetry: hasLive,
             flow_cfs: flow,
             capacity_cfs: cap,
             timestamp: metric ? metric.timestamp : null
@@ -1182,9 +1184,10 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
             type: 'Feature',
             properties: {
               ...t,
+              has_live_telemetry: hasLive,
               flow_cfs: flow,
               capacity_cfs: cap,
-              portal_name: `West Slope Intake (${t.from})`,
+              portal_name: `Basin Intake (${t.from})`,
               portal_type: 'intake'
             },
             geometry: { type: 'Point', coordinates: t.coords[0] }
@@ -1193,6 +1196,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
             type: 'Feature',
             properties: {
               ...t,
+              has_live_telemetry: hasLive,
               flow_cfs: flow,
               capacity_cfs: cap,
               portal_name: `Out-of-Basin Outlet (${t.to})`,
@@ -1229,9 +1233,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-color': '#0f172a', /* Dark slate casing */
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
-            5, ['+', ['*', ['get', 'flow_cfs'], 0.005], 3],
-            8, ['+', ['*', ['get', 'flow_cfs'], 0.008], 4],
-            12, ['+', ['*', ['get', 'flow_cfs'], 0.012], 6]
+            5, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.005], 3],
+            8, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.008], 4],
+            12, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.012], 6]
           ],
           'line-opacity': 0.8
         }
@@ -1251,9 +1255,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-color': '#0284c7',
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
-            5, ['+', ['*', ['get', 'flow_cfs'], 0.005], 1.5],
-            8, ['+', ['*', ['get', 'flow_cfs'], 0.008], 2.5],
-            12, ['+', ['*', ['get', 'flow_cfs'], 0.012], 4]
+            5, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.005], 1.5],
+            8, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.008], 2.5],
+            12, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.012], 4]
           ],
           'line-opacity': 1.0
         }
@@ -1274,9 +1278,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-color': '#0f172a',
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
-            5, ['+', ['*', ['get', 'flow_cfs'], 0.005], 6],
-            8, ['+', ['*', ['get', 'flow_cfs'], 0.008], 8],
-            12, ['+', ['*', ['get', 'flow_cfs'], 0.012], 10]
+            5, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.005], 6],
+            8, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.008], 8],
+            12, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.012], 10]
           ],
           'line-opacity': 0.90
         }
@@ -1295,9 +1299,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-color': '#cbd5e1',
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
-            5, ['+', ['*', ['get', 'flow_cfs'], 0.005], 3],
-            8, ['+', ['*', ['get', 'flow_cfs'], 0.008], 4],
-            12, ['+', ['*', ['get', 'flow_cfs'], 0.012], 5]
+            5, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.005], 3],
+            8, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.008], 4],
+            12, ['+', ['*', ['coalesce', ['get', 'flow_cfs'], 150], 0.012], 5]
           ],
           'line-opacity': 1.0
         }
@@ -1345,17 +1349,28 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
         if (hasHigherPriorityFeature(e.point, ['dams-hit-buffer', 'dams-layer', 'streamflow-gauges-hit-buffer'])) return;
         map.getCanvas().style.cursor = 'pointer';
         const t = e.features[0].properties;
-        const flowVal = Number(t.flow_cfs || 0);
-        const flowDisplay = flowVal > 0 
-          ? `<span style="font-size:15px; font-weight:800; color:#0284c7; font-variant-numeric:tabular-nums;">${flowVal.toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#64748b;">cfs</span></span>`
-          : `<span style="font-size:13px; font-weight:700; color:#64748b;">0.0 cfs <span style="font-size:10px;">(Closed)</span></span>`;
+        const hasLive = Boolean(t.has_live_telemetry && t.flow_cfs !== null && t.flow_cfs !== undefined);
+        const isCdwr = Boolean(t.id && t.id.endsWith('TUNCO'));
+        let flowDisplay;
+        if (!hasLive) {
+          const capVal = Number(t.capacity_cfs || 0);
+          flowDisplay = `<span style="font-size:13px; font-weight:700; color:#0369a1; font-variant-numeric:tabular-nums;">Design Capacity: ${capVal.toLocaleString()} cfs</span> <span style="font-size:10px; color:#64748b;">(Static — no live USGS/CDSS gage)</span>`;
+        } else {
+          const flowVal = Number(t.flow_cfs || 0);
+          flowDisplay = flowVal > 0
+            ? `<span style="font-size:15px; font-weight:800; color:#0284c7; font-variant-numeric:tabular-nums;">${flowVal.toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#64748b;">cfs</span></span>`
+            : `<span style="font-size:13px; font-weight:700; color:#64748b;">0.0 cfs <span style="font-size:10px;">(Closed)</span></span>`;
+        }
+        const sourceSub = isCdwr
+          ? `${t.operator ? t.operator + ' • ' : ''}CDSS #${t.id}`
+          : (t.operator || 'Trans-Basin Export');
 
         showHoverTooltip(`
           <div style="font-family:'Inter',sans-serif; min-width: 200px; max-width: 280px; line-height:1.4;">
-            <div style="font-size:9.5px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">TRANS-MOUNTAIN TUNNEL</div>
+            <div style="font-size:9.5px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">TRANS-BASIN DIVERSION TUNNEL</div>
             <strong style="font-size:13px; color:#0f172a; display:block; margin-top:1px;">${t.name}</strong>
             <div style="margin:3px 0;">${flowDisplay}</div>
-            <div style="font-size:10.5px; color:#64748b;">${t.operator ? t.operator + ' • ' : ''}CDSS #${t.id}</div>
+            <div style="font-size:10.5px; color:#64748b;">${sourceSub}</div>
           </div>
         `, e.lngLat, 'tunnels');
       };
@@ -1375,6 +1390,8 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
         if (hasHigherPriorityFeature(e.point, ['streamflow-gauges-hit-buffer', 'dams-layer'])) return;
         if (e.originalEvent) e.originalEvent._handled = true;
         const t = e.features[0].properties;
+        const hasLive = Boolean(t.has_live_telemetry && t.flow_cfs !== null && t.flow_cfs !== undefined);
+        const isCdwr = Boolean(t.id && t.id.endsWith('TUNCO'));
         const flowVal = Number(t.flow_cfs || 0);
         const capDisplay = t.capacity_cfs ? `${Number(t.capacity_cfs).toLocaleString()} cfs` : '1,020 cfs';
         const portal = getPortalInfo(t);
@@ -1387,18 +1404,31 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           if (!singleSentenceNote.endsWith('.')) singleSentenceNote += '.';
         }
 
+        const kpiBlock = hasLive
+          ? `<div style="margin: 5px 0; padding: 5px 8px; background:#f2ede2; border-radius:3px; border:1px solid #cfc8ba; display:flex; justify-content:space-between; align-items:baseline;">
+               <span style="font-size:11px; color:#5c5346; font-weight:600;">Current Diversion:</span>
+               <span style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${flowVal.toLocaleString()} cfs</span>
+             </div>`
+          : `<div style="margin: 5px 0; padding: 5px 8px; background:#f2ede2; border-radius:3px; border:1px solid #cfc8ba;">
+               <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                 <span style="font-size:11px; color:#5c5346; font-weight:600;">Design Capacity:</span>
+                 <span style="font-size:14px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${capDisplay}</span>
+               </div>
+               <div style="font-size:10px; color:#64748b; margin-top:2px;">No live USGS/CDSS real-time gage</div>
+             </div>`;
+        const lengthText = t.length_miles
+          ? (isCdwr ? `${t.length_miles} miles under Divide` : `${t.length_miles} miles (trans-basin)`)
+          : 'Trans-Basin Conduit';
+
         const dataHtml = `
           <div style="padding: 2px;">
-            <div style="font-size:9.5px; font-weight:700; color:#2b5c8f; background:#ebe4d6; border:1px solid #cfc8ba; padding:1px 5px; border-radius:2px; display:inline-block; margin-bottom:3px;">Trans-Mountain Diversion Tunnel</div>
+            <div style="font-size:9.5px; font-weight:700; color:#2b5c8f; background:#ebe4d6; border:1px solid #cfc8ba; padding:1px 5px; border-radius:2px; display:inline-block; margin-bottom:3px;">Trans-Basin Diversion Tunnel</div>
             <strong style="font-size:13.5px; color:#0f172a; display:block;">${t.name}</strong>
             <span style="font-size:11px; color:#2b5c8f; font-weight:600;">${t.operator || ''}</span>
-            <div style="margin: 5px 0; padding: 5px 8px; background:#f2ede2; border-radius:3px; border:1px solid #cfc8ba; display:flex; justify-content:space-between; align-items:baseline;">
-              <span style="font-size:11px; color:#5c5346; font-weight:600;">Current Diversion:</span>
-              <span style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${flowVal.toLocaleString()} cfs</span>
-            </div>
+            ${kpiBlock}
             <div style="font-size:11px; line-height:1.4; color:#3e3226;">
               <strong>Destination:</strong> ${t.destination || t.to}<br>
-              <strong>Length:</strong> ${t.length_miles ? t.length_miles + ' miles under Divide' : 'Trans-Continental Divide'}<br>
+              <strong>Length:</strong> ${lengthText}<br>
               <strong>Capacity:</strong> ${capDisplay}
               ${singleSentenceNote ? `<div style="margin-top:4px; font-size:10.5px; color:#5c5346;">${singleSentenceNote}</div>` : ''}
             </div>
@@ -1406,7 +1436,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           </div>
         `;
         const cleanTName = (t.name || '').replace(/["\\]/g, '');
-        const apiSpec = buildCdwrTunnelApiSpec(t.id, cleanTName, 'Trans-mountain diversion monitoring under Continental Divide.');
+        const apiSpec = isCdwr
+          ? buildCdwrTunnelApiSpec(t.id, cleanTName, 'Trans-mountain diversion monitoring under Continental Divide.')
+          : null;
 
         const popupHtml = formatTabbedPopup({
           dataHtml,
@@ -1667,6 +1699,13 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(damSvg);
 
+    const getDamBadgeLabel = (op) => {
+      const s = String(op || '');
+      if (/International|IBWC|CILA/i.test(s)) return 'International Dam';
+      if (/Bureau|USBR|USACE|BIA/i.test(s)) return 'Federal Dam';
+      return 'Municipal / District Dam';
+    };
+
     const handleDamClick = (e) => {
       if (e.originalEvent && e.originalEvent._handled) return;
       if (!e.features.length) return;
@@ -1675,6 +1714,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
       const d = e.features[0].properties;
       if (d.id) highlightActiveStationRow(d.id);
       const portal = getPortalInfo(d);
+      const damBadge = getDamBadgeLabel(d.operator);
       let singleSentenceNote = '';
       if (d.historical_note) {
         singleSentenceNote = d.historical_note.split('. ')[0];
@@ -1683,7 +1723,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
 
       const dataHtml = `
         <div style="padding:2px;">
-          <div style="font-size:9.5px; font-weight:700; color:#2b5c8f; background:#ebe4d6; padding:1px 5px; border-radius:2px; display:inline-block; margin-bottom:3px;">Federal Dam</div>
+          <div style="font-size:9.5px; font-weight:700; color:#2b5c8f; background:#ebe4d6; padding:1px 5px; border-radius:2px; display:inline-block; margin-bottom:3px;">${damBadge}</div>
           <strong style="font-size:13.5px; color:#0f172a; display:block;">${d.name}</strong>
           <span style="font-size:11px; color:#5c5346; font-weight:600;">${d.operator}</span>
           <div style="margin:5px 0; padding:5px 8px; background:#f2ede2; border-radius:3px; border:1px solid #cfc8ba; font-size:11px; line-height:1.4; color:#3e3226;">
@@ -1707,9 +1747,10 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
     const handleDamHover = (e) => {
       if (!e.features.length) return;
       const d = e.features[0].properties;
+      const damBadge = getDamBadgeLabel(d.operator).toUpperCase();
       showHoverTooltip(`
         <div style="font-family:'Inter',sans-serif; min-width: 190px; line-height:1.4;">
-          <div style="font-size:9.5px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">FEDERAL DAM</div>
+          <div style="font-size:9.5px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">${damBadge}</div>
           <strong style="font-size:13px; color:#0f172a; display:block; margin-top:1px;">${d.name}</strong>
           <div style="font-size:11px; color:#334155; margin:2px 0;">Impounds <strong>${d.impounds}</strong> • Height: ${d.height_ft} ft</div>
           <div style="font-size:10.5px; color:#64748b;">${d.operator} • Built ${d.year}</div>

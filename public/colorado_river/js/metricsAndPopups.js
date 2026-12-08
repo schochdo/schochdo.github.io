@@ -738,7 +738,7 @@ function renderMetrics(metrics) {
         metricRow = `
           <div style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums; margin:3px 0;">
             ${g.capacity_pct != null ? g.capacity_pct + '% Full' : ''} 
-            <span style="font-size:10.5px; font-weight:600; color:#5c5346;">(${g.storage_af ? Math.round(Number(g.storage_af)).toLocaleString() + ' AF' : ''})</span>
+            ${g.storage_af ? `<span style="font-size:10.5px; font-weight:600; color:#5c5346;">(${Math.round(Number(g.storage_af)).toLocaleString()} AF)</span>` : ''}
           </div>
         `;
       } else if (g.station_type === 'diversion_tunnel') {

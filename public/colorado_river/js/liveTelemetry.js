@@ -770,11 +770,13 @@ function applyLiveHydrology(riverNetwork, metrics) {
   if (map && map.getSource('tunnels') && cachedGeography?.tunnels) {
     const updatedTunnelFeats = cachedGeography.tunnels.filter(isTransBasinTunnel).map(t => {
       const metric = metrics?.tunnels?.find(m => m.id === t.id);
-      const flow = metric ? metric.flow_cfs : (t.flow_cfs || 0);
+      const hasLive = Boolean(metric);
+      const flow = hasLive ? metric.flow_cfs : (t.flow_cfs ?? null);
       return {
         type: 'Feature',
         properties: {
           ...t,
+          has_live_telemetry: hasLive,
           flow_cfs: flow,
           capacity_cfs: t.capacity_cfs || 1020,
           timestamp: metric ? metric.timestamp : null
@@ -789,15 +791,17 @@ function applyLiveHydrology(riverNetwork, metrics) {
     const updatedPortals = [];
     cachedGeography.tunnels.filter(isTransBasinTunnel).forEach(t => {
       const metric = metrics?.tunnels?.find(m => m.id === t.id);
-      const flow = metric ? metric.flow_cfs : (t.flow_cfs || 0);
+      const hasLive = Boolean(metric);
+      const flow = hasLive ? metric.flow_cfs : (t.flow_cfs ?? null);
       if (t.coords && t.coords.length >= 2) {
         updatedPortals.push({
           type: 'Feature',
           properties: {
             ...t,
+            has_live_telemetry: hasLive,
             flow_cfs: flow,
             capacity_cfs: t.capacity_cfs || 1020,
-            portal_name: `West Slope Intake (${t.from})`,
+            portal_name: `Basin Intake (${t.from})`,
             portal_type: 'intake'
           },
           geometry: { type: 'Point', coordinates: t.coords[0] }
@@ -806,9 +810,10 @@ function applyLiveHydrology(riverNetwork, metrics) {
           type: 'Feature',
           properties: {
             ...t,
+            has_live_telemetry: hasLive,
             flow_cfs: flow,
             capacity_cfs: t.capacity_cfs || 1020,
-            portal_name: `Front Range Outlet (${t.to})`,
+            portal_name: `Out-of-Basin Outlet (${t.to})`,
             portal_type: 'outlet'
           },
           geometry: { type: 'Point', coordinates: t.coords[t.coords.length - 1] }
