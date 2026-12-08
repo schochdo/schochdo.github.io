@@ -81,12 +81,19 @@ def main():
     with open(hierarchy_path, 'r') as f:
         hierarchy = json.load(f)
 
-    # Extract all USGS streamflow stations
+    # Extract all USGS streamflow stations (hierarchy + active latest_metrics streamflows)
     stations_dict = hierarchy.get('stations', {})
     usgs_stations = {}
     for sid, info in stations_dict.items():
         if info.get('type') == 'streamflow' and sid.isdigit():
             usgs_stations[sid] = info.get('name', f"USGS {sid}")
+    metrics_path = os.path.join(data_dir, 'latest_metrics.json')
+    if os.path.exists(metrics_path):
+        with open(metrics_path, 'r') as mf:
+            for s in json.load(mf).get('streamflows', []):
+                sid = str(s.get('id', ''))
+                if sid.isdigit() and sid not in usgs_stations:
+                    usgs_stations[sid] = s.get('name', f"USGS {sid}")
 
     site_ids = sorted(list(usgs_stations.keys()))
     print(f"Found {len(site_ids)} USGS streamflow stations.")

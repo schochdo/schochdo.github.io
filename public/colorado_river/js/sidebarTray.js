@@ -65,7 +65,7 @@ function updateSidebar(metrics) {
         ${makeBar("Canal Alimentador Central", cacFlow, "var(--color-emerald)", "1944 Treaty (Mexico)", "", [-114.729, 32.705], 9, { id: "09522000", name: "Canal Alimentador Central" }, 'canal', '09522000', delayedTag(cacObj))}
         ${makeBar("Central AZ Project", capFlow, "var(--color-emerald)", "AZ Municipal/Ag", "", [-114.111, 34.289], 9, { id: "09426650", name: "Central Arizona Project" }, 'canal', '09426650', delayedTag(capObj))}
         ${makeBar("CO River Aqueduct", craFlow, "var(--color-emerald)", "Urban Export", "", [-114.162, 34.314], 9, { id: "09424150", name: "Colorado River Aqueduct" }, 'canal', '09424150')}
-        ${makeBar("Front Range Tunnels", tunnelsExport, "var(--color-primary)", "Divide Export", "", [-105.7, 39.8], 8.5, { id: "ROBTUNCO", name: "Front Range Tunnels" }, 'tunnel', 'ROBTUNCO')}
+        ${makeBar("Front Range Tunnels", tunnelsExport, "var(--color-primary)", "6 Live CO Tunnels", "", [-105.7, 39.8], 8.5, { id: "ROBTUNCO", name: "Front Range Tunnels" }, 'tunnel', 'ROBTUNCO')}
       </div>
     `;
   }

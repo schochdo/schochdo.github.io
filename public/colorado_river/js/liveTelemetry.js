@@ -5,7 +5,7 @@ async function fetchLiveUSGS() {
 
   try {
     // Exclude discontinued / dead stations: 09423000 (Davis Dam), 09427520 (Parker Dam), 09421500 (Hoover Dam), 09400000 (Winslow), 09307000 (Ouray dup)
-    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09466500,09469500,09474000,09512165,09514100,09519800,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
+    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09285900,09288180,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09466500,09469500,09474000,09512165,09514100,09519800,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
     const chunks = [];
     for (let i = 0; i < siteList.length; i += 25) {
       chunks.push(siteList.slice(i, i + 25).join(","));
@@ -46,6 +46,8 @@ async function fetchLiveUSGS() {
       "09304500": "White River near Meeker, CO",
       "09306500": "White River near Watson, UT",
       "09302000": "Duchesne River near Randlett, UT",
+      "09285900": "Strawberry River at Pinnacles near Fruitland, UT",
+      "09288180": "Strawberry River near Duchesne, UT",
       "09314500": "Price River at Woodside, UT",
       "09315000": "Green River at Green River, UT",
       "09328500": "San Rafael River near Green River, UT",
@@ -656,6 +658,13 @@ function applyLiveHydrology(riverNetwork, metrics) {
         tributary: { name: "Granite Reef Canal Diversions", cfs: Math.max(0, aboveGr - Math.round(flow)) },
         is_diversion: true,
         downstream_gage: "Priest Drive, Phoenix (#09512165)"
+      };
+    } else if (r === "gila_river" && flow != null && allById["09469500"]?.flow_cfs != null && sanPedroGage?.flow_cfs != null) {
+      confluenceInfo = {
+        confluence_name: "San Pedro River Confluence at Winkelman",
+        mainstem_upstream: { name: "Gila below Coolidge Dam (#09469500)", cfs: allById["09469500"].flow_cfs },
+        tributary: { name: "San Pedro River (#09471000)", cfs: sanPedroGage.flow_cfs },
+        downstream_gage: "Kelvin, AZ (#09474000)"
       };
     } else if (r === "gila_salt_paintedrock" && flow != null && gilaKelvin?.flow_cfs != null && allById["09512165"]?.flow_cfs != null) {
       confluenceInfo = {
