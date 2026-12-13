@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:49:17.639408+00:00",
+  "generated_at": "2026-12-13T19:36:27.362540+00:00",
   "meta": {
     "period": "2000-2024 (25-Year Baseline)",
     "period_start": "2000",
@@ -68,7 +68,7 @@
       "breakdowns": null,
       "stationId": "lake_mead",
       "stationLabel": "USBR HydroData Storage (17.csv)",
-      "portalUrl": "https://www.usbr.gov/uc/water/hydrodata/reservoir_data/921/dashboard.html",
+      "portalUrl": "https://www.usbr.gov/uc/water/hydrodata/reservoir_data/921/dashboard.html#storage/",
       "source_id": "usbr_921_mead_stor",
       "locator": "921/919/917/920/913 17.csv, 1999-12-31 to 2024-12-31"
     },
