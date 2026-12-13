@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T19:36:27.131238+00:00",
+  "fetched_at": "2026-12-13T19:37:48.177807+00:00",
   "dam_releases": {
     "hoover_dam": {
       "id": "USBR_HOOVER",
@@ -68,9 +68,9 @@
       "name": "Colorado River at Windy Gap near Granby, CO",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 85.5,
-      "timestamp": "2026-12-08T01:45:00.000-07:00",
-      "age_hours": 0.5,
+      "flow_cfs": 87.2,
+      "timestamp": "2026-12-10T23:45:00.000-07:00",
+      "age_hours": 2.1,
       "data_status": "live",
       "lat": 40.108319,
       "lon": -106.0041847
@@ -284,9 +284,9 @@
       "name": "Dolores River at Dolores, CO (Headwaters)",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 224.0,
-      "timestamp": "2026-12-08T01:45:00.000-07:00",
-      "age_hours": 0.5,
+      "flow_cfs": 425.0,
+      "timestamp": "2026-12-10T04:45:00.000-07:00",
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 37.47249579,
       "lon": -108.49760047
@@ -464,9 +464,9 @@
       "name": "Strawberry River near Duchesne, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 122.0,
-      "timestamp": "2026-12-08T02:00:00.000-07:00",
-      "age_hours": 0.3,
+      "flow_cfs": 102.0,
+      "timestamp": "2026-12-08T10:00:00.000-07:00",
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 40.1546793,
       "lon": -110.5548785
@@ -512,9 +512,9 @@
       "name": "Price River at Woodside, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 61.3,
-      "timestamp": "2026-12-08T01:30:00.000-07:00",
-      "age_hours": 0.8,
+      "flow_cfs": 57.2,
+      "timestamp": "2026-12-10T05:30:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 39.26444444,
       "lon": -110.3427778
@@ -548,10 +548,10 @@
       "name": "Dirty Devil River near Hanksville, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 139.0,
-      "timestamp": "2026-12-08T01:30:00.000-07:00",
-      "age_hours": 0.8,
-      "data_status": "live",
+      "flow_cfs": 97.5,
+      "timestamp": "2026-12-09T04:30:00.000-07:00",
+      "age_hours": 8.4,
+      "data_status": "daily",
       "lat": 38.0971222,
       "lon": -110.4074167
     },
@@ -1254,11 +1254,11 @@
       "operator": null,
       "elevation_ft": 446.9,
       "feet_below_full": null,
-      "storage_af": 562000.0,
+      "storage_af": 511000.0,
       "capacity_af": 619400.0,
-      "capacity_pct": 90.7,
+      "capacity_pct": 82.5,
       "role": "Forebay Pumping Pool for CRA & CAP Aqueducts",
-      "timestamp": "2026-12-13T11:30:00.000-07:00",
+      "timestamp": "2026-12-13T12:00:00-07:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 34.2981,
@@ -1347,7 +1347,7 @@
     }
   ],
   "validation": {
-    "timestamp": "2026-12-13T19:36:27.103945+00:00",
+    "timestamp": "2026-12-13T19:37:48.149163+00:00",
     "overall_status": "VALID",
     "stale_stations": [
       {
