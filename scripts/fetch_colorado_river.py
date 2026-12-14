@@ -33,6 +33,7 @@ except ImportError:
     else:
         raise
 
+import argparse
 import json
 import sqlite3
 import re
@@ -59,6 +60,10 @@ from water_data.validation import validate_hydrology  # noqa: E402,F401
 from water_data.sqlite_sync import export_json_from_sqlite, sync_to_sqlite  # noqa: E402,F401
 
 def main():
+    parser = argparse.ArgumentParser(description="Fetch live Colorado River Basin hydrologic telemetry.")
+    parser.add_argument("-q", "--quiet", action="store_true", help="Suppress full station and spine ASCII tables")
+    args = parser.parse_args()
+
     print("Fetching Colorado River hydrologic data...")
     raw_streamflows = fetch_usgs_streamflow()
     streamflows = [s for s in raw_streamflows if s["type"] == "streamflow"]
@@ -157,11 +162,6 @@ def main():
     ]
     export_json_from_sqlite(db_path, dam_releases, validation_report, out_candidates, in_memory_reservoirs=reservoirs)
 
-    # Complete Audit Report Table
-    print("=" * 115)
-    print(f"{'STATION ID':<14} | {'NAME':<42} | {'PROVIDER':<8} | {'FLOW (CFS)':<12} | {'TIMESTAMP':<22} | {'AGE (H)':<7} | {'STATUS':<8}")
-    print("=" * 115)
-
     all_stations = []
     # Deduplicate streamflows (skip hyphen aliases for the report table)
     for s in streamflows:
@@ -172,18 +172,24 @@ def main():
     for c in canals:
         all_stations.append(c)
 
-    for st in all_stations:
-        st_id = st.get("id", "UNKNOWN")
-        name = st.get("name", "")[:40]
-        prov = st.get("provider", "USGS")
-        flow_raw = st.get("flow_cfs")
-        flow_str = f"{flow_raw:,.1f}" if flow_raw is not None else "OFFLINE"
-        ts_str = str(st.get("timestamp", ""))[:19]
-        age_str = f"{st.get('age_hours', 0.0):.1f}"
-        stat_str = st.get("data_status", "unknown").upper()
-        print(f"{st_id:<14} | {name:<42} | {prov:<8} | {flow_str:<12} | {ts_str:<22} | {age_str:<7} | {stat_str:<8}")
+    if not args.quiet:
+        # Complete Audit Report Table
+        print("=" * 115)
+        print(f"{'STATION ID':<14} | {'NAME':<42} | {'PROVIDER':<8} | {'FLOW (CFS)':<12} | {'TIMESTAMP':<22} | {'AGE (H)':<7} | {'STATUS':<8}")
+        print("=" * 115)
 
-    print("=" * 115)
+        for st in all_stations:
+            st_id = st.get("id", "UNKNOWN")
+            name = st.get("name", "")[:40]
+            prov = st.get("provider", "USGS")
+            flow_raw = st.get("flow_cfs")
+            flow_str = f"{flow_raw:,.1f}" if flow_raw is not None else "OFFLINE"
+            ts_str = str(st.get("timestamp", ""))[:19]
+            age_str = f"{st.get('age_hours', 0.0):.1f}"
+            stat_str = st.get("data_status", "unknown").upper()
+            print(f"{st_id:<14} | {name:<42} | {prov:<8} | {flow_str:<12} | {ts_str:<22} | {age_str:<7} | {stat_str:<8}")
+
+        print("=" * 115)
 
     # Highlight any discontinued or stale gages (> 72 hours)
     stale = [st for st in all_stations if st.get("age_hours", 0) > 72 or st.get("data_status") in ["delayed", "offline"]]
@@ -194,22 +200,23 @@ def main():
     else:
         print("\nAll stations verified live and reporting within 72 hours.")
 
-    # Downstream River Spine Validation Table
-    print("\n" + "=" * 135)
-    print("DOWNSTREAM RIVER SPINE TELEMETRY & MASS-BALANCE AUDIT (HEADWATERS TO MEXICO)")
-    print("=" * 135)
-    print(f"{'REACH ID':<30} | {'GAGE / SOURCE':<14} | {'LIVE (CFS)':<11} | {'50-YR MED':<10} | {'TIMESTAMP':<22} | {'AGE':<6} | {'VALIDATION STATUS'}")
-    print("=" * 135)
-    for sp in validation_report["spine_audit"]:
-        r_id = sp["reach"]
-        gid = sp["gauge_id"]
-        flow_str = f"{sp['flow_cfs']:,.1f}" if sp["flow_cfs"] is not None else "OFFLINE"
-        med_str = f"{sp['median_50yr_cfs']:,.1f}" if sp["median_50yr_cfs"] is not None else "N/A"
-        ts_str = str(sp.get("timestamp", ""))[:19]
-        age_str = f"{sp['age_hours']:.1f}h"
-        status_str = f"{sp['data_status'].upper()} • {sp['mass_balance']}"
-        print(f"{r_id:<30} | {gid:<14} | {flow_str:<11} | {med_str:<10} | {ts_str:<22} | {age_str:<6} | {status_str}")
-    print("=" * 135)
+    if not args.quiet:
+        # Downstream River Spine Validation Table
+        print("\n" + "=" * 135)
+        print("DOWNSTREAM RIVER SPINE TELEMETRY & MASS-BALANCE AUDIT (HEADWATERS TO MEXICO)")
+        print("=" * 135)
+        print(f"{'REACH ID':<30} | {'GAGE / SOURCE':<14} | {'LIVE (CFS)':<11} | {'50-YR MED':<10} | {'TIMESTAMP':<22} | {'AGE':<6} | {'VALIDATION STATUS'}")
+        print("=" * 135)
+        for sp in validation_report["spine_audit"]:
+            r_id = sp["reach"]
+            gid = sp["gauge_id"]
+            flow_str = f"{sp['flow_cfs']:,.1f}" if sp["flow_cfs"] is not None else "OFFLINE"
+            med_str = f"{sp['median_50yr_cfs']:,.1f}" if sp["median_50yr_cfs"] is not None else "N/A"
+            ts_str = str(sp.get("timestamp", ""))[:19]
+            age_str = f"{sp['age_hours']:.1f}h"
+            status_str = f"{sp['data_status'].upper()} • {sp['mass_balance']}"
+            print(f"{r_id:<30} | {gid:<14} | {flow_str:<11} | {med_str:<10} | {ts_str:<22} | {age_str:<6} | {status_str}")
+        print("=" * 135)
     print(f"\n[VALIDATION SUMMARY] Overall Status: {validation_report['overall_status']}")
     print(f"  • Active Reaches Audited: {validation_report['reach_coverage']['active_reaches']} (Unmapped: {len(validation_report['reach_coverage']['unmapped_reaches'])})")
     print(f"  • Submerged Thalwegs Excluded: {validation_report['reach_coverage']['submerged_reaches']}")
