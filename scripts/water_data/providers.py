@@ -18,6 +18,7 @@ from water_data.stations_config import (
     USGS_DAILY_CANAL_SITES,
     USGS_STREAMFLOW_SITES,
 )
+from water_data.usgs_client import fetch_usgs_dv, fetch_usgs_iv
 
 _LAST_USBR_HOURLY = {}
 
@@ -161,65 +162,51 @@ def fetch_usgs_streamflow():
       - 09400000 (Little Colorado nr Winslow - discontinued 2002; active station is 09402000 nr Cameron)
     """
     sites = USGS_STREAMFLOW_SITES
-    site_ids = ",".join(sites.keys())
-    url = f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={site_ids}&parameterCd=00060&siteStatus=all"
-    
     results = []
-    for attempt in range(3):
-        try:
-            response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=14)
-            if response.status_code == 200:
-                data = response.json()
-                for ts in data.get("value", {}).get("timeSeries", []):
-                    code = ts["sourceInfo"]["siteCode"][0]["value"]
-                    name = sites.get(code, ts["sourceInfo"]["siteName"])
-                    lat = ts["sourceInfo"]["geoLocation"]["geogLocation"]["latitude"]
-                    lon = ts["sourceInfo"]["geoLocation"]["geogLocation"]["longitude"]
-                    values = ts["values"][0]["value"]
-                    
-                    if values:
-                        valid_vals = [v for v in values if v.get("value") and v["value"] != "-999999"]
-                        if valid_vals:
-                            latest = valid_vals[-1]
-                            val = float(latest["value"])
-                            dt = latest["dateTime"]
-                            age_hours, status = compute_age_and_status(dt)
-                            flow = val if status != "offline" else None
+    for ts in fetch_usgs_iv(sites.keys(), parameter_cd="00060", timeout=14, retries=3):
+        code = ts["sourceInfo"]["siteCode"][0]["value"]
+        name = sites.get(code, ts["sourceInfo"]["siteName"])
+        lat = ts["sourceInfo"]["geoLocation"]["geogLocation"]["latitude"]
+        lon = ts["sourceInfo"]["geoLocation"]["geogLocation"]["longitude"]
+        values = ts["values"][0]["value"]
 
-                            if code == "09527700":
-                                results.append({
-                                    "id": code,
-                                    "name": name,
-                                    "type": "diversion_canal",
-                                    "destination": "Imperial & Coachella Valleys",
-                                    "provider": "USGS",
-                                    "flow_cfs": flow,
-                                    "timestamp": dt,
-                                    "age_hours": age_hours,
-                                    "data_status": status,
-                                    "lat": lat,
-                                    "lon": lon
-                                })
-                            else:
-                                results.append({
-                                    "id": code,
-                                    "name": name,
-                                    "type": "streamflow",
-                                    "provider": "USGS",
-                                    "flow_cfs": flow,
-                                    "timestamp": dt,
-                                    "age_hours": age_hours,
-                                    "data_status": status,
-                                    "lat": lat,
-                                    "lon": lon
-                                })
-                if results:
-                    break
-        except Exception as e:
-            print(f"Warning: USGS streamflow attempt {attempt+1} failed: {e}")
-            import time
-            time.sleep(1)
-            
+        if values:
+            valid_vals = [v for v in values if v.get("value") and v["value"] != "-999999"]
+            if valid_vals:
+                latest = valid_vals[-1]
+                val = float(latest["value"])
+                dt = latest["dateTime"]
+                age_hours, status = compute_age_and_status(dt)
+                flow = val if status != "offline" else None
+
+                if code == "09527700":
+                    results.append({
+                        "id": code,
+                        "name": name,
+                        "type": "diversion_canal",
+                        "destination": "Imperial & Coachella Valleys",
+                        "provider": "USGS",
+                        "flow_cfs": flow,
+                        "timestamp": dt,
+                        "age_hours": age_hours,
+                        "data_status": status,
+                        "lat": lat,
+                        "lon": lon
+                    })
+                else:
+                    results.append({
+                        "id": code,
+                        "name": name,
+                        "type": "streamflow",
+                        "provider": "USGS",
+                        "flow_cfs": flow,
+                        "timestamp": dt,
+                        "age_hours": age_hours,
+                        "data_status": status,
+                        "lat": lat,
+                        "lon": lon
+                    })
+
     return results
 
 
@@ -232,66 +219,52 @@ def fetch_usgs_daily():
       - 09522000 (Canal Alimentador Central at Morelos Dam): International treaty accounting -> delayed telemetry
     """
     sites = USGS_DAILY_CANAL_SITES
-    site_ids = ",".join(sites.keys())
-    url = f"https://waterservices.usgs.gov/nwis/dv/?format=json&sites={site_ids}&parameterCd=00060&siteStatus=all"
-    
     results = []
-    for attempt in range(3):
-        try:
-            response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=12)
-            if response.status_code == 200:
-                data = response.json()
-                for ts in data.get("value", {}).get("timeSeries", []):
-                    code = ts["sourceInfo"]["siteCode"][0]["value"]
-                    name = sites.get(code, ts["sourceInfo"]["siteName"])
-                    lat = ts["sourceInfo"]["geoLocation"]["geogLocation"]["latitude"]
-                    lon = ts["sourceInfo"]["geoLocation"]["geogLocation"]["longitude"]
-                    values = ts["values"][0]["value"]
-                    
-                    if values:
-                        valid_vals = [v for v in values if v.get("value") and v["value"] != "-999999"]
-                        if valid_vals:
-                            latest = valid_vals[-1]
-                            val = float(latest["value"])
-                            dt = latest["dateTime"]
-                            age_hours, status = compute_age_and_status(dt)
-                            
-                            # Treaty / Monthly regulatory accounting allowance (60-day cycle)
-                            if code in MONTHLY_USGS_SITES and age_hours <= 1440.0:
-                                status = "delayed"
-                            
-                            flow = val if status != "offline" else None
-                            
-                            if code == "09426650":
-                                dest = "Phoenix & Tucson / Central Arizona"
-                                c_name = "Central Arizona Project (CAP Aqueduct)"
-                            elif code == "09522000":
-                                dest = "Mexicali Valley Agriculture & Municipal Users (District 014)"
-                                c_name = "Canal Alimentador Central (Central Feeder Canal)"
-                                lat, lon = 32.7032, -114.7335  # Downstream on Canal Alimentador Central below Morelos Dam
-                            else:
-                                dest = "Los Angeles / Southern California"
-                                c_name = "Colorado River Aqueduct"
+    for ts in fetch_usgs_dv(sites.keys(), parameter_cd="00060", timeout=12, retries=3):
+        code = ts["sourceInfo"]["siteCode"][0]["value"]
+        name = sites.get(code, ts["sourceInfo"]["siteName"])
+        lat = ts["sourceInfo"]["geoLocation"]["geogLocation"]["latitude"]
+        lon = ts["sourceInfo"]["geoLocation"]["geogLocation"]["longitude"]
+        values = ts["values"][0]["value"]
 
-                            results.append({
-                                "id": code,
-                                "name": c_name,
-                                "type": "diversion_canal",
-                                "destination": dest,
-                                "provider": "USGS / CILA" if code == "09522000" else "USGS",
-                                "flow_cfs": flow,
-                                "timestamp": dt,
-                                "age_hours": age_hours,
-                                "data_status": status,
-                                "lat": lat,
-                                "lon": lon
-                            })
-                if results:
-                    break
-        except Exception as e:
-            print(f"Warning: Failed to fetch DV data (attempt {attempt + 1}): {e}")
-            import time
-            time.sleep(1)
+        if values:
+            valid_vals = [v for v in values if v.get("value") and v["value"] != "-999999"]
+            if valid_vals:
+                latest = valid_vals[-1]
+                val = float(latest["value"])
+                dt = latest["dateTime"]
+                age_hours, status = compute_age_and_status(dt)
+
+                # Treaty / Monthly regulatory accounting allowance (60-day cycle)
+                if code in MONTHLY_USGS_SITES and age_hours <= 1440.0:
+                    status = "delayed"
+
+                flow = val if status != "offline" else None
+
+                if code == "09426650":
+                    dest = "Phoenix & Tucson / Central Arizona"
+                    c_name = "Central Arizona Project (CAP Aqueduct)"
+                elif code == "09522000":
+                    dest = "Mexicali Valley Agriculture & Municipal Users (District 014)"
+                    c_name = "Canal Alimentador Central (Central Feeder Canal)"
+                    lat, lon = 32.7032, -114.7335  # Downstream on Canal Alimentador Central below Morelos Dam
+                else:
+                    dest = "Los Angeles / Southern California"
+                    c_name = "Colorado River Aqueduct"
+
+                results.append({
+                    "id": code,
+                    "name": c_name,
+                    "type": "diversion_canal",
+                    "destination": dest,
+                    "provider": "USGS / CILA" if code == "09522000" else "USGS",
+                    "flow_cfs": flow,
+                    "timestamp": dt,
+                    "age_hours": age_hours,
+                    "data_status": status,
+                    "lat": lat,
+                    "lon": lon
+                })
 
     # Fallback to previous verified snapshot if NWIS DV query failed (preserving 60-day monthly allowance)
     if not results:
@@ -410,13 +383,10 @@ def fetch_reservoirs(usbr_hourly=None):
 
     def get_usgs_lake(site, param="62614"):
         try:
-            url = f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={site}&parameterCd={param}&siteStatus=all"
-            r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=8)
-            if r.status_code == 200:
-                ts = r.json().get("value", {}).get("timeSeries", [])
-                if ts and ts[0]["values"][0]["value"]:
-                    latest = ts[0]["values"][0]["value"][-1]
-                    return latest["dateTime"], float(latest["value"])
+            ts = fetch_usgs_iv([site], parameter_cd=param, timeout=8, retries=1)
+            if ts and ts[0]["values"][0]["value"]:
+                latest = ts[0]["values"][0]["value"][-1]
+                return latest["dateTime"], float(latest["value"])
         except Exception:
             pass
         return None, None

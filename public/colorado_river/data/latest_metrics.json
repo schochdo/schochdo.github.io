@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-14T09:03:37.160687+00:00",
+  "fetched_at": "2026-12-14T09:21:48.003623+00:00",
   "dam_releases": {
     "hoover_dam": {
       "id": "USBR_HOOVER",
       "name": "Hoover Dam Hydroelectric Release",
-      "flow_cfs": 7200.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
+      "flow_cfs": 9849.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 1.1,
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 36.00956,
       "lon": -114.74314
@@ -16,11 +16,11 @@
     "davis_dam": {
       "id": "USBR_DAVIS",
       "name": "Davis Dam Hydroelectric Release",
-      "flow_cfs": 4780.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
+      "flow_cfs": 13903.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 1.1,
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 35.19286,
       "lon": -114.57208
@@ -28,11 +28,11 @@
     "parker_dam": {
       "id": "USBR_PARKER",
       "name": "Parker Dam Hydroelectric Release",
-      "flow_cfs": 1609.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
+      "flow_cfs": 9305.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 1.1,
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 34.27943,
       "lon": -114.13613
@@ -82,7 +82,7 @@
       "type": "streamflow",
       "flow_cfs": 40.7,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 40.0002,
       "lon": -106.180367
@@ -94,7 +94,7 @@
       "type": "streamflow",
       "flow_cfs": 17.4,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 40.108611,
       "lon": -106.413333
@@ -106,7 +106,7 @@
       "type": "streamflow",
       "flow_cfs": 24.1,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 39.56665329,
       "lon": -106.0494632
@@ -118,7 +118,7 @@
       "type": "streamflow",
       "flow_cfs": 59.3,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.625556,
       "lon": -106.065833
@@ -130,7 +130,7 @@
       "type": "streamflow",
       "flow_cfs": 150.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 39.88026354,
       "lon": -106.3339175
@@ -142,7 +142,7 @@
       "type": "streamflow",
       "flow_cfs": 411.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.036667,
       "lon": -106.439444
@@ -154,7 +154,7 @@
       "type": "streamflow",
       "flow_cfs": 81.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.64942954,
       "lon": -106.9536554
@@ -166,7 +166,7 @@
       "type": "streamflow",
       "flow_cfs": 2660.0,
       "timestamp": "2026-12-14T00:00:00.000-07:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.6446111,
       "lon": -107.0780139
@@ -178,7 +178,7 @@
       "type": "streamflow",
       "flow_cfs": 38.3,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.36554075,
       "lon": -106.8255948
@@ -190,7 +190,7 @@
       "type": "streamflow",
       "flow_cfs": 299.0,
       "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.54666667,
       "lon": -107.33083333
@@ -202,7 +202,7 @@
       "type": "streamflow",
       "flow_cfs": 615.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 39.5549819,
       "lon": -107.337554
@@ -212,9 +212,9 @@
       "name": "Colorado River near Cameo, CO",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 953.0,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "flow_cfs": 943.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 39.2391463,
       "lon": -108.2661946
@@ -226,7 +226,7 @@
       "type": "streamflow",
       "flow_cfs": 172.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.54193567,
       "lon": -106.9497661
@@ -237,8 +237,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 209.0,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 38.52915336,
       "lon": -107.648947
@@ -250,7 +250,7 @@
       "type": "streamflow",
       "flow_cfs": 308.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.74194444,
       "lon": -108.08041667
@@ -262,7 +262,7 @@
       "type": "streamflow",
       "flow_cfs": 759.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 38.98331575,
       "lon": -108.4506446
@@ -274,7 +274,7 @@
       "type": "streamflow",
       "flow_cfs": 2050.0,
       "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.132742,
       "lon": -109.027075
@@ -298,7 +298,7 @@
       "type": "streamflow",
       "flow_cfs": 23.2,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 38.3102675,
       "lon": -108.8853805
@@ -308,9 +308,9 @@
       "name": "Dolores River near Cisco, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 254.0,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "flow_cfs": 258.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 38.79720805,
       "lon": -109.1951142
@@ -321,8 +321,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 2210.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 38.81054095,
       "lon": -109.2934493
@@ -356,9 +356,9 @@
       "name": "Green River below Fontenelle Reservoir, WY",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 1020.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 1010.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 42.0209722,
       "lon": -110.0498056
@@ -370,7 +370,7 @@
       "type": "streamflow",
       "flow_cfs": 1660.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 41.5163221,
       "lon": -109.4490579
@@ -382,7 +382,7 @@
       "type": "streamflow",
       "flow_cfs": 2210.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 40.90829296,
       "lon": -109.422914
@@ -394,7 +394,7 @@
       "type": "streamflow",
       "flow_cfs": 339.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.50273085,
       "lon": -108.0334482
@@ -406,7 +406,7 @@
       "type": "streamflow",
       "flow_cfs": 150.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.54901667,
       "lon": -108.42432222
@@ -418,7 +418,7 @@
       "type": "streamflow",
       "flow_cfs": 259.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 40.45161747,
       "lon": -108.52512937
@@ -428,9 +428,9 @@
       "name": "Green River near Jensen, UT (below Yampa)",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 2880.0,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "flow_cfs": 2900.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 40.40871944,
       "lon": -109.23523611
@@ -440,9 +440,9 @@
       "name": "Green River at Ouray, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 2580.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 2570.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 40.0847972,
       "lon": -109.6758361
@@ -454,7 +454,7 @@
       "type": "streamflow",
       "flow_cfs": 29.1,
       "timestamp": "2026-12-14T01:25:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 40.1271783,
       "lon": -110.7418242
@@ -478,7 +478,7 @@
       "type": "streamflow",
       "flow_cfs": 403.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 40.21027778,
       "lon": -109.7813889
@@ -490,7 +490,7 @@
       "type": "streamflow",
       "flow_cfs": 217.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 40.03359167,
       "lon": -107.86241944
@@ -500,9 +500,9 @@
       "name": "White River near Watson, UT",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 519.0,
-      "timestamp": "2026-12-14T00:45:00.000-07:00",
-      "age_hours": 1.3,
+      "flow_cfs": 527.0,
+      "timestamp": "2026-12-14T01:45:00.000-07:00",
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 39.97885629,
       "lon": -109.1787269
@@ -525,8 +525,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 3340.0,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 38.98886944,
       "lon": -110.15035556
@@ -537,8 +537,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 15.2,
-      "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 38.8583081,
       "lon": -110.3701469
@@ -562,7 +562,7 @@
       "type": "streamflow",
       "flow_cfs": 1.33,
       "timestamp": "2026-12-14T01:25:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 37.77804389,
       "lon": -111.5746181
@@ -574,7 +574,7 @@
       "type": "streamflow",
       "flow_cfs": 116.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 37.26552778,
       "lon": -107.011
@@ -586,7 +586,7 @@
       "type": "streamflow",
       "flow_cfs": 1210.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.80188889,
       "lon": -107.6986389
@@ -598,7 +598,7 @@
       "type": "streamflow",
       "flow_cfs": 570.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 36.7225,
       "lon": -108.20175
@@ -608,9 +608,9 @@
       "name": "San Juan River at Farmington, NM",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 1910.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 1900.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 36.72301667,
       "lon": -108.2255889
@@ -620,9 +620,9 @@
       "name": "San Juan River at Shiprock, NM",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 1040.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 1170.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 36.77666667,
       "lon": -108.6830556
@@ -634,7 +634,7 @@
       "type": "streamflow",
       "flow_cfs": 1520.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 37.150678,
       "lon": -109.866689
@@ -646,7 +646,7 @@
       "type": "streamflow",
       "flow_cfs": 5950.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 36.86433333,
       "lon": -111.58787222
@@ -656,9 +656,9 @@
       "name": "Paria River at Lees Ferry, AZ",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 12.5,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 12.1,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 36.87221098,
       "lon": -111.59462862
@@ -670,7 +670,7 @@
       "type": "streamflow",
       "flow_cfs": 3.97,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 34.31502222,
       "lon": -109.36233056
@@ -682,7 +682,7 @@
       "type": "streamflow",
       "flow_cfs": 380.0,
       "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 35.9263819,
       "lon": -111.5673682
@@ -694,7 +694,7 @@
       "type": "streamflow",
       "flow_cfs": 6760.0,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.10137176,
       "lon": -112.0862795
@@ -706,7 +706,7 @@
       "type": "streamflow",
       "flow_cfs": 10.8,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 36.394381,
       "lon": -112.632522
@@ -718,7 +718,7 @@
       "type": "streamflow",
       "flow_cfs": 71.7,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 36.30581618,
       "lon": -112.761305
@@ -730,7 +730,7 @@
       "type": "streamflow",
       "flow_cfs": 8670.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 35.7735994,
       "lon": -113.363544
@@ -742,7 +742,7 @@
       "type": "streamflow",
       "flow_cfs": 134.0,
       "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 37.2041494,
       "lon": -113.1807789
@@ -752,9 +752,9 @@
       "name": "Virgin River at Littlefield, AZ",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 250.0,
-      "timestamp": "2026-12-14T00:05:00.000-08:00",
-      "age_hours": 1.0,
+      "flow_cfs": 224.0,
+      "timestamp": "2026-12-14T01:05:00.000-08:00",
+      "age_hours": 0.3,
       "data_status": "live",
       "lat": 36.8916437,
       "lon": -113.9244098
@@ -766,7 +766,7 @@
       "type": "streamflow",
       "flow_cfs": 42.5,
       "timestamp": "2026-12-14T00:55:00.000-08:00",
-      "age_hours": 0.1,
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 36.64302844,
       "lon": -114.5397075
@@ -778,7 +778,7 @@
       "type": "streamflow",
       "flow_cfs": 29.7,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 34.2310833,
       "lon": -113.6099306
@@ -790,7 +790,7 @@
       "type": "streamflow",
       "flow_cfs": 2510.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.7191361,
       "lon": -114.4975389
@@ -802,7 +802,7 @@
       "type": "streamflow",
       "flow_cfs": 211.0,
       "timestamp": "2026-12-14T01:45:00.000-07:00",
-      "age_hours": 0.3,
+      "age_hours": 0.6,
       "data_status": "live",
       "lat": 32.86758333,
       "lon": -114.472111
@@ -812,9 +812,9 @@
       "name": "Gila River at Calva, AZ (San Carlos Inflow)",
       "provider": "USGS",
       "type": "streamflow",
-      "flow_cfs": 1140.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 1130.0,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 33.18563615,
       "lon": -110.22011421
@@ -826,7 +826,7 @@
       "type": "streamflow",
       "flow_cfs": 82.9,
       "timestamp": "2026-12-14T01:15:00.000-07:00",
-      "age_hours": 0.8,
+      "age_hours": 1.1,
       "data_status": "live",
       "lat": 33.16934444,
       "lon": -110.5314583
@@ -838,7 +838,7 @@
       "type": "streamflow",
       "flow_cfs": 8.27,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 31.62594167,
       "lon": -110.1751028
@@ -850,7 +850,7 @@
       "type": "streamflow",
       "flow_cfs": 124.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.1028564,
       "lon": -110.9765231
@@ -862,7 +862,7 @@
       "type": "streamflow",
       "flow_cfs": 1330.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.61916667,
       "lon": -110.92208333
@@ -874,7 +874,7 @@
       "type": "streamflow",
       "flow_cfs": 160.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 33.55284137,
       "lon": -111.57654306
@@ -885,8 +885,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 242.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 34.4483605,
       "lon": -111.7898705
@@ -898,7 +898,7 @@
       "type": "streamflow",
       "flow_cfs": 1190.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.808289,
       "lon": -111.661911
@@ -910,7 +910,7 @@
       "type": "streamflow",
       "flow_cfs": 1450.0,
       "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 33.5586557,
       "lon": -111.6693043
@@ -922,7 +922,7 @@
       "type": "streamflow",
       "flow_cfs": 906.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.43411111,
       "lon": -111.96133333
@@ -933,8 +933,8 @@
       "provider": "USGS",
       "type": "streamflow",
       "flow_cfs": 683.0,
-      "timestamp": "2026-12-14T01:00:00.000-07:00",
-      "age_hours": 1.1,
+      "timestamp": "2026-12-14T02:00:00.000-07:00",
+      "age_hours": 0.4,
       "data_status": "live",
       "lat": 33.3875427,
       "lon": -112.3923808
@@ -946,7 +946,7 @@
       "type": "streamflow",
       "flow_cfs": 256.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 33.07810833,
       "lon": -113.01807778
@@ -958,7 +958,7 @@
       "type": "streamflow",
       "flow_cfs": 17.1,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 32.7608789,
       "lon": -114.4205019
@@ -968,9 +968,9 @@
       "name": "Colorado River below Davis Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 4780.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 13903.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 35.1989,
       "lon": -114.5683
@@ -980,9 +980,9 @@
       "name": "Colorado River below Hoover Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 7200.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 9849.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 36.0156,
       "lon": -114.7378
@@ -992,9 +992,9 @@
       "name": "Colorado River below Parker Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 1609.0,
-      "timestamp": "2026-12-14T01:00:00-07:00",
-      "age_hours": 1.1,
+      "flow_cfs": 9305.0,
+      "timestamp": "2026-12-13T19:00:00-07:00",
+      "age_hours": 1.2,
       "data_status": "live",
       "lat": 34.2981,
       "lon": -114.1678
@@ -1007,8 +1007,8 @@
       "provider": "CDWR",
       "type": "diversion_tunnel",
       "flow_cfs": 547.0,
-      "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "timestamp": "2026-12-14T01:00:00",
+      "age_hours": 1.4,
       "data_status": "live",
       "lat": 40.3283,
       "lon": -105.5786
@@ -1020,7 +1020,7 @@
       "type": "diversion_tunnel",
       "flow_cfs": 0.0,
       "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.2619,
       "lon": -106.5297
@@ -1032,7 +1032,7 @@
       "type": "diversion_tunnel",
       "flow_cfs": 0.0,
       "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.295,
       "lon": -106.38
@@ -1044,7 +1044,7 @@
       "type": "diversion_tunnel",
       "flow_cfs": 4.9,
       "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.9022,
       "lon": -105.6433
@@ -1056,7 +1056,7 @@
       "type": "diversion_tunnel",
       "flow_cfs": 85.5,
       "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.4633,
       "lon": -105.6797
@@ -1068,7 +1068,7 @@
       "type": "diversion_tunnel",
       "flow_cfs": 20.6,
       "timestamp": "2026-12-14T00:00:00",
-      "age_hours": 2.1,
+      "age_hours": 2.4,
       "data_status": "live",
       "lat": 39.076,
       "lon": -106.535
@@ -1082,7 +1082,7 @@
       "type": "diversion_canal",
       "flow_cfs": null,
       "timestamp": "2022-09-30T00:00:00.000",
-      "age_hours": 36866.1,
+      "age_hours": 36866.4,
       "data_status": "offline",
       "lat": 34.31612564,
       "lon": -114.1571702
@@ -1094,7 +1094,7 @@
       "type": "diversion_canal",
       "flow_cfs": 2070.0,
       "timestamp": "2026-11-30T00:00:00.000",
-      "age_hours": 338.1,
+      "age_hours": 338.4,
       "data_status": "delayed",
       "lat": 34.28890386,
       "lon": -114.1110573
@@ -1106,7 +1106,7 @@
       "type": "diversion_canal",
       "flow_cfs": 1830.0,
       "timestamp": "2026-10-31T00:00:00.000",
-      "age_hours": 1058.1,
+      "age_hours": 1058.4,
       "data_status": "delayed",
       "lat": 32.7056,
       "lon": -114.7292
@@ -1118,7 +1118,7 @@
       "type": "diversion_canal",
       "flow_cfs": 1370.0,
       "timestamp": "2026-12-14T01:30:00.000-07:00",
-      "age_hours": 0.6,
+      "age_hours": 0.9,
       "data_status": "live",
       "lat": 32.70425,
       "lon": -115.0481139
@@ -1138,9 +1138,9 @@
       "capacity_af": 26134000.0,
       "capacity_pct": 27.2,
       "role": "Lower Basin Primary Storage & Delivery Regulation",
-      "timestamp": "2026-12-14T01:00:00-07:00",
+      "timestamp": "2026-12-12",
       "age_hours": 0.0,
-      "data_status": "live",
+      "data_status": "daily",
       "lat": 36.0156,
       "lon": -114.7378,
       "provider": "USBR"
@@ -1192,7 +1192,7 @@
       "type": "reservoir",
       "category": "system",
       "operator": null,
-      "elevation_ft": 639.8,
+      "elevation_ft": 639.7,
       "feet_below_full": null,
       "storage_af": 1607000.0,
       "capacity_af": 1810000.0,
@@ -1252,15 +1252,15 @@
       "type": "reservoir",
       "category": "system",
       "operator": null,
-      "elevation_ft": 446.6,
+      "elevation_ft": 446.8,
       "feet_below_full": null,
-      "storage_af": 557000.0,
+      "storage_af": 509100.0,
       "capacity_af": 619400.0,
-      "capacity_pct": 89.9,
+      "capacity_pct": 82.2,
       "role": "Forebay Pumping Pool for CRA & CAP Aqueducts",
-      "timestamp": "2026-12-14T01:30:00.000-07:00",
+      "timestamp": "2026-12-13T19:00:00-07:00",
       "age_hours": 0.0,
-      "data_status": "live",
+      "data_status": "daily",
       "lat": 34.2981,
       "lon": -114.1678,
       "provider": "USBR / USGS"
@@ -1314,11 +1314,11 @@
       "operator": "USBR",
       "elevation_ft": 7837.3,
       "feet_below_full": 112.7,
-      "storage_af": 20029.0,
+      "storage_af": 20024.0,
       "capacity_af": 153639.0,
       "capacity_pct": 13.0,
       "role": "West Slope Compensatory Storage (C-BT Replacement)",
-      "timestamp": "2026-12-14T00:00:00",
+      "timestamp": "2026-12-14T01:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 39.8783,
@@ -1347,27 +1347,27 @@
     }
   ],
   "validation": {
-    "timestamp": "2026-12-14T09:03:37.136099+00:00",
+    "timestamp": "2026-12-14T09:21:47.976932+00:00",
     "overall_status": "VALID",
     "stale_stations": [
       {
         "id": "09424150",
         "name": "Colorado River Aqueduct",
-        "age_hours": 36866.1,
+        "age_hours": 36866.4,
         "status": "offline",
         "timestamp": "2022-09-30T00:00:00.000"
       },
       {
         "id": "09426650",
         "name": "Central Arizona Project (CAP Aqueduct)",
-        "age_hours": 338.1,
+        "age_hours": 338.4,
         "status": "delayed",
         "timestamp": "2026-11-30T00:00:00.000"
       },
       {
         "id": "09522000",
         "name": "Canal Alimentador Central (Central Feeder Canal)",
-        "age_hours": 1058.1,
+        "age_hours": 1058.4,
         "status": "delayed",
         "timestamp": "2026-10-31T00:00:00.000"
       }
@@ -1406,6 +1406,21 @@
           "reach": "marble_canyon",
           "name": "Colorado River - Lees Ferry through Marble Canyon to Little Colorado Confluence",
           "gauge_id": null
+        },
+        {
+          "reach": "lower_basin_hoover_davis",
+          "name": "Colorado River - Hoover Dam to Davis Dam (Lake Mohave)",
+          "gauge_id": "USBR-HOOVER"
+        },
+        {
+          "reach": "lower_basin_davis_parker",
+          "name": "Colorado River - Davis Dam to Parker Dam (Lake Havasu)",
+          "gauge_id": "USBR-DAVIS"
+        },
+        {
+          "reach": "lower_basin_parker_headgate",
+          "name": "Colorado River - Parker Dam to Headgate Rock Dam",
+          "gauge_id": "USBR-PARKER"
         },
         {
           "reach": "lower_basin_parker_paloverde",
@@ -1599,7 +1614,7 @@
         "hist_ratio": 0.7980582524271844,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:15:00.000-07:00",
-        "age_hours": 0.8,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": null,
         "delta_pct": null,
@@ -1614,7 +1629,7 @@
         "hist_ratio": 2.9654403567447045,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T00:00:00.000-07:00",
-        "age_hours": 2.1,
+        "age_hours": 2.4,
         "data_status": "live",
         "delta_cfs": 2249.0,
         "delta_pct": 547.2019464720195,
@@ -1624,15 +1639,15 @@
         "reach": "glenwood_cameo",
         "name": "Colorado River near Cameo, CO",
         "gauge_id": "09095500",
-        "flow_cfs": 953.0,
+        "flow_cfs": 943.0,
         "median_50yr_cfs": 1640.0,
-        "hist_ratio": 0.5810975609756097,
+        "hist_ratio": 0.575,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-14T01:45:00.000-07:00",
-        "age_hours": 0.3,
+        "timestamp": "2026-12-14T02:00:00.000-07:00",
+        "age_hours": 0.4,
         "data_status": "live",
-        "delta_cfs": -1707.0,
-        "delta_pct": -64.17293233082707,
+        "delta_cfs": -1717.0,
+        "delta_pct": -64.54887218045113,
         "mass_balance": "VERIFIED_DAM_IMPOUNDMENT (Cameo / Shoshone)"
       },
       {
@@ -1644,10 +1659,10 @@
         "hist_ratio": 0.606508875739645,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:45:00.000-07:00",
-        "age_hours": 0.3,
+        "age_hours": 0.6,
         "data_status": "live",
-        "delta_cfs": 1097.0,
-        "delta_pct": 115.11017838405037,
+        "delta_cfs": 1107.0,
+        "delta_pct": 117.3913043478261,
         "mass_balance": "VERIFIED_CONFLUENCE (Gunnison River near Grand Junction, CO)"
       },
       {
@@ -1658,8 +1673,8 @@
         "median_50yr_cfs": 3210.0,
         "hist_ratio": 0.6884735202492211,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-14T01:00:00.000-07:00",
-        "age_hours": 1.1,
+        "timestamp": "2026-12-14T02:00:00.000-07:00",
+        "age_hours": 0.4,
         "data_status": "live",
         "delta_cfs": 160.0,
         "delta_pct": 7.804878048780488,
@@ -1674,7 +1689,7 @@
         "hist_ratio": 0.5891089108910891,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:00:00.000-07:00",
-        "age_hours": 1.1,
+        "age_hours": 1.4,
         "data_status": "live",
         "delta_cfs": 3740.0,
         "delta_pct": 169.23076923076923,
@@ -1689,7 +1704,7 @@
         "hist_ratio": 0.5891089108910891,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:00:00.000-07:00",
-        "age_hours": 1.1,
+        "age_hours": 1.4,
         "data_status": "live",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
@@ -1704,7 +1719,7 @@
         "hist_ratio": 0.6317757009345795,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:15:00.000-07:00",
-        "age_hours": 0.8,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": 810.0,
         "delta_pct": 13.61344537815126,
@@ -1719,7 +1734,7 @@
         "hist_ratio": 0.6317757009345795,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:15:00.000-07:00",
-        "age_hours": 0.8,
+        "age_hours": 1.1,
         "data_status": "live",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
@@ -1734,7 +1749,7 @@
         "hist_ratio": 0.6148936170212767,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:30:00.000-07:00",
-        "age_hours": 0.6,
+        "age_hours": 0.9,
         "data_status": "live",
         "delta_cfs": 1910.0,
         "delta_pct": 28.254437869822485,
@@ -1744,46 +1759,46 @@
         "reach": "lower_basin_hoover_davis",
         "name": "Colorado River below Hoover Dam",
         "gauge_id": "USBR-HOOVER",
-        "flow_cfs": 7200.0,
+        "flow_cfs": null,
         "median_50yr_cfs": 10500.0,
-        "hist_ratio": 0.6857142857142857,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-14T01:00:00-07:00",
-        "age_hours": 1.1,
-        "data_status": "live",
-        "delta_cfs": -1470.0,
-        "delta_pct": -16.955017301038062,
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
         "mass_balance": "PASS"
       },
       {
         "reach": "lower_basin_davis_parker",
         "name": "Colorado River below Davis Dam",
         "gauge_id": "USBR-DAVIS",
-        "flow_cfs": 4780.0,
+        "flow_cfs": null,
         "median_50yr_cfs": 5200.0,
-        "hist_ratio": 0.9192307692307692,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-14T01:00:00-07:00",
-        "age_hours": 1.1,
-        "data_status": "live",
-        "delta_cfs": -2420.0,
-        "delta_pct": -33.611111111111114,
-        "mass_balance": "PASS"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "lower_basin_parker_paloverde",
         "name": "Colorado River below Parker Dam",
         "gauge_id": "USBR-PARKER",
-        "flow_cfs": 1609.0,
+        "flow_cfs": null,
         "median_50yr_cfs": 8800.0,
-        "hist_ratio": 0.18284090909090908,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-14T01:00:00-07:00",
-        "age_hours": 1.1,
-        "data_status": "live",
-        "delta_cfs": -3171.0,
-        "delta_pct": -66.33891213389121,
-        "mass_balance": "VERIFIED_DAM_IMPOUNDMENT (Parker Dam)"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "lower_basin_paloverde_imperial",
@@ -1794,11 +1809,11 @@
         "hist_ratio": 0.5284210526315789,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:30:00.000-07:00",
-        "age_hours": 0.6,
+        "age_hours": 0.9,
         "data_status": "live",
-        "delta_cfs": 901.0,
-        "delta_pct": 55.997513983840896,
-        "mass_balance": "VERIFIED_DAM_RELEASE (Palo Verde Dam)"
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "lower_basin_imperial_tailrace",
@@ -1809,7 +1824,7 @@
         "hist_ratio": 0.5844875346260388,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:45:00.000-07:00",
-        "age_hours": 0.3,
+        "age_hours": 0.6,
         "data_status": "live",
         "delta_cfs": -2299.0,
         "delta_pct": -91.59362549800797,
@@ -1824,7 +1839,7 @@
         "hist_ratio": 0.5844875346260388,
         "hist_status": "NORMAL",
         "timestamp": "2026-12-14T01:45:00.000-07:00",
-        "age_hours": 0.3,
+        "age_hours": 0.6,
         "data_status": "live",
         "delta_cfs": 0.0,
         "delta_pct": 0.0,
@@ -1834,23 +1849,23 @@
     "cross_checks": {
       "hoover_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": 7200.0,
+        "release_cfs": null,
         "usgs_09421500_status": "discontinued_or_non_reporting",
-        "validation": "PASS"
+        "validation": "FAIL"
       },
       "davis_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": 4780.0,
+        "release_cfs": null,
         "usgs_09423000_status": "discontinued_oct_2022",
-        "validation": "PASS"
+        "validation": "FAIL"
       },
       "parker_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": 1609.0,
-        "upstream_davis_cfs": 4780.0,
+        "release_cfs": null,
+        "upstream_davis_cfs": null,
         "havasu_diversions_cfs": 2070.0,
-        "net_havasu_inflow_cfs": 2710.0,
-        "validation": "PASS"
+        "net_havasu_inflow_cfs": null,
+        "validation": "FAIL"
       },
       "imperial_dam": {
         "upstream_paloverde_09429100_cfs": 2510.0,

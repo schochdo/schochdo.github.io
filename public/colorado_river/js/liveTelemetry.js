@@ -1,24 +1,13 @@
 // Live USGS & CDWR Telemetry Refresh, Weight Scaling & Hydrology Merging
 async function fetchLiveUSGS() {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    // Exclude discontinued / dead stations: 09423000 (Davis Dam), 09427520 (Parker Dam), 09421500 (Hoover Dam), 09400000 (Winslow), 09307000 (Ouray dup)
-    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09285900,09288180,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09466500,09469500,09474000,09512165,09514100,09519800,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
-    const chunks = [];
-    for (let i = 0; i < siteList.length; i += 25) {
-      chunks.push(siteList.slice(i, i + 25).join(","));
-    }
-    const responses = await Promise.all(chunks.map(async (chunk) => {
-      const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${chunk}&parameterCd=00060,62614,00054&siteStatus=all`;
-      const res = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: controller.signal });
-      if (!res.ok) throw new Error(`USGS HTTP ${res.status}`);
-      return res.json();
-    }));
-    clearTimeout(timeoutId);
-    const data = { value: { timeSeries: responses.flatMap(r => r?.value?.timeSeries || []) } };
-    const siteNames = {
+  // Exclude discontinued / dead stations: 09423000 (Davis Dam), 09427520 (Parker Dam), 09421500 (Hoover Dam), 09400000 (Winslow), 09307000 (Ouray dup)
+  const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09285900,09288180,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09466500,09469500,09474000,09512165,09514100,09519800,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
+  const { observations } = await window.USGSClient.fetchInstantaneous(siteList, {
+    parameterCd: '00060,62614,00054',
+    chunkSize: 25,
+    timeoutMs: 15000
+  });
+  const siteNames = {
       // Mainstem USGS Gages
       "09010500": "Colorado River below Baker Gulch near Grand Lake, CO",
       "09034250": "Colorado River at Windy Gap near Granby, CO",
@@ -103,73 +92,60 @@ async function fetchLiveUSGS() {
       // Major Conveyance Canal
       "09527700": "All-American Canal near Imperial Dam"
     };
-    const streamflows = [];
-    let aac = null;
-    const reservoirs = {};
-    const series = data?.value?.timeSeries || [];
-    for (const ts of series) {
-      const code = ts.sourceInfo.siteCode[0].value;
-      const param = ts.variable.variableCode[0].value;
-      const name = siteNames[code] || ts.sourceInfo.siteName;
-      const lat = ts.sourceInfo.geoLocation.geogLocation.latitude;
-      const lon = ts.sourceInfo.geoLocation.geogLocation.longitude;
-      const vals = ts.values[0]?.value;
-      if (vals && vals.length > 0) {
-        const latest = vals[vals.length - 1];
-        const val = parseFloat(latest.value);
-        if (val >= 0) {
-          const ageHours = (Date.now() - new Date(latest.dateTime).getTime()) / (1000 * 3600);
-          const data_status = ageHours <= 6 ? 'live' : (ageHours <= 72 ? 'daily' : (ageHours <= 336 ? 'delayed' : 'offline'));
-          const flow = data_status !== 'offline' ? val : null;
+  const streamflows = [];
+  let aac = null;
+  const reservoirs = {};
 
-          if (code === "09527700" && param === "00060") {
-            aac = { id: code, name, type: "diversion_canal", destination: "Imperial & Coachella Valleys", provider: "USGS", flow_cfs: flow, timestamp: latest.dateTime, age_hours: Math.round(ageHours * 10) / 10, data_status, lat, lon };
-          } else if (code === "09379900") {
-            // Lake Powell live elevation
-            if (param === "62614") {
-              reservoirs["lake_powell"] = { elevation_ft: Math.round(val * 10) / 10, timestamp: latest.dateTime };
-            }
-          } else if (code === "09422500") {
-            // Lake Mohave
-            if (!reservoirs["lake_mohave"]) reservoirs["lake_mohave"] = {};
-            if (param === "00054") {
-              reservoirs["lake_mohave"].storage_af = val;
-              reservoirs["lake_mohave"].timestamp = latest.dateTime;
-            } else if (param === "62614") {
-              reservoirs["lake_mohave"].elevation_ft = Math.round(val * 10) / 10;
-            }
-          } else if (code === "09427500") {
-            // Lake Havasu
-            if (!reservoirs["lake_havasu"]) reservoirs["lake_havasu"] = {};
-            if (param === "00054") {
-              reservoirs["lake_havasu"].storage_af = val;
-              reservoirs["lake_havasu"].timestamp = latest.dateTime;
-            } else if (param === "62614") {
-              reservoirs["lake_havasu"].elevation_ft = Math.round(val * 10) / 10;
-            }
-          } else if (siteNames[code] && param === "00060") {
-            streamflows.push({
-              id: code,
-              name,
-              type: "streamflow",
-              provider: "USGS",
-              flow_cfs: flow,
-              timestamp: latest.dateTime,
-              age_hours: Math.round(ageHours * 10) / 10,
-              data_status,
-              lat,
-              lon
-            });
-          }
-        }
+  for (const obs of observations) {
+    const code = obs.siteCode;
+    const param = obs.param;
+    const name = siteNames[code] || obs.siteName;
+    const val = obs.value;
+    const data_status = obs.dataStatus;
+    const flow = data_status !== 'offline' ? val : null;
+
+    if (code === "09527700" && param === "00060") {
+      aac = { id: code, name, type: "diversion_canal", destination: "Imperial & Coachella Valleys", provider: "USGS", flow_cfs: flow, timestamp: obs.dateTime, age_hours: obs.ageHours, data_status, lat: obs.lat, lon: obs.lon };
+    } else if (code === "09379900") {
+      // Lake Powell live elevation
+      if (param === "62614") {
+        reservoirs["lake_powell"] = { elevation_ft: Math.round(val * 10) / 10, timestamp: obs.dateTime };
       }
+    } else if (code === "09422500") {
+      // Lake Mohave
+      if (!reservoirs["lake_mohave"]) reservoirs["lake_mohave"] = {};
+      if (param === "00054") {
+        reservoirs["lake_mohave"].storage_af = val;
+        reservoirs["lake_mohave"].timestamp = obs.dateTime;
+      } else if (param === "62614") {
+        reservoirs["lake_mohave"].elevation_ft = Math.round(val * 10) / 10;
+      }
+    } else if (code === "09427500") {
+      // Lake Havasu
+      if (!reservoirs["lake_havasu"]) reservoirs["lake_havasu"] = {};
+      if (param === "00054") {
+        reservoirs["lake_havasu"].storage_af = val;
+        reservoirs["lake_havasu"].timestamp = obs.dateTime;
+      } else if (param === "62614") {
+        reservoirs["lake_havasu"].elevation_ft = Math.round(val * 10) / 10;
+      }
+    } else if (siteNames[code] && param === "00060") {
+      streamflows.push({
+        id: code,
+        name,
+        type: "streamflow",
+        provider: "USGS",
+        flow_cfs: flow,
+        timestamp: obs.dateTime,
+        age_hours: obs.ageHours,
+        data_status,
+        lat: obs.lat,
+        lon: obs.lon
+      });
     }
-
-    return { streamflows, aac, reservoirs };
-  } catch (e) {
-    clearTimeout(timeoutId);
-    throw e;
   }
+
+  return { streamflows, aac, reservoirs };
 }
 
 async function fetchLiveCDWR() {
@@ -872,7 +848,7 @@ async function loadData(forceLive = false) {
     if (!cachedGeography || !cachedRiverNetwork || !cachedLakes) {
       const [geoRes, riverRes, lakesRes, powellContoursRes, normalsRes] = await Promise.all([
         fetch(`./data/geography.json?t=${t}`),
-        fetch(`./data/river_network.json?t=${t}`),
+        fetch(`./data/river_network.geojson?t=${t}`),
         fetch(`./data/lakes.geojson?t=${t}`),
         fetch(`./data/powell_contours.geojson?t=${t}`).catch(() => null),
         fetch(`./data/historical_normals.json?t=${t}`).catch(() => null)

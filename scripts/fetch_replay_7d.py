@@ -10,13 +10,14 @@ Dimensionality:
 - Timestamps: ISO 8601 hourly UTC snapshots (168-170 hours per 7-day window)
 """
 
-import gzip
 import json
 import os
 import sys
 import time
-import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from water_data.usgs_client import fetch_usgs_iv
 
 def fetch_chunk(sites, cache_dir, timeout=25, retries=2):
     sites_str = ','.join(sites)
@@ -36,31 +37,22 @@ def fetch_chunk(sites, cache_dir, timeout=25, retries=2):
             except Exception:
                 pass
 
-    url = f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={sites_str}&period=P7D&parameterCd=00060"
-    req = urllib.request.Request(url, headers={
-        'User-Agent': 'ColoradoRiverHydrology/1.0',
-        'Accept-Encoding': 'gzip'
-    })
-    
-    for attempt in range(retries):
+    series = fetch_usgs_iv(
+        sites,
+        parameter_cd="00060",
+        period="P7D",
+        timeout=timeout,
+        retries=retries,
+        retry_sleep=2.0,
+        user_agent="ColoradoRiverHydrology/1.0",
+    )
+    if series:
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw = resp.read()
-                if resp.info().get('Content-Encoding') == 'gzip':
-                    raw = gzip.decompress(raw)
-                data = json.loads(raw.decode('utf-8'))
-                series = data.get('value', {}).get('timeSeries', [])
-                if series:
-                    try:
-                        with open(cache_path, 'w') as f:
-                            json.dump(series, f)
-                    except Exception:
-                        pass
-                    return series
-        except Exception as e:
-            print(f"  [Attempt {attempt+1}/{retries}] Error fetching chunk: {e}", file=sys.stderr)
-            time.sleep(2)
-    return []
+            with open(cache_path, "w") as f:
+                json.dump(series, f)
+        except Exception:
+            pass
+    return series
 
 def main():
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

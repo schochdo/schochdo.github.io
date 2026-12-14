@@ -4,11 +4,11 @@ import json
 import os
 from datetime import datetime, timezone
 
-def validate_hydrology(streamflows, dam_releases, canals, tunnels, river_network_path="web/data/river_network.json", normals_path="web/data/historical_normals.json"):
+def validate_hydrology(streamflows, dam_releases, canals, tunnels, river_network_path="web/data/river_network.geojson", normals_path="web/data/historical_normals.json"):
     """
     Automated Hydrologic Sanity & Mass-Balance Validator:
     1. Freshness Check: Flag stations > 72 hours old or offline.
-    2. Reach Network Coverage: Audits all non-submerged reaches in river_network.json.
+    2. Reach Network Coverage: Audits all non-submerged reaches in river_network.geojson.
     3. River Spine Downstream Mass Balance (19 Reaches, Headwaters to Mexico):
        Verifies continuity and ensures all jumps (>1500 cfs or >35%) and drops (>35%)
        are strictly explained by verified dam releases, tributary inflows, or diversion canals.
