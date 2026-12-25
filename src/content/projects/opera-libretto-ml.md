@@ -5,7 +5,7 @@ tags: ["Digital Humanities", "Linguistics", "Web Speech API", "React", "TypeScri
 featured: true
 order: 4
 category: "digital-humanities"
-summary: "Study reader for 21 Italian, German, and French operas, pairing original librettos with word-by-word translations, grammar notes, and audio pronunciation."
+summary: "Structured study reader for 21 German, Italian, and French operas with word-by-word translations, grammar annotations, and audio pronunciation."
 techStack: "React · TypeScript · Web Speech API"
 thumbnail: "/images/libretto_companion_day.png"
 heroImage: "/images/libretto_companion_day.png"

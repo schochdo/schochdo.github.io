@@ -1,8 +1,8 @@
 {
   "name": "Douglas Schoch",
-  "headline": "",
-  "tagline": "Selected GIS, mapping, and web projects.",
-  "bio": "",
+  "headline": "GIS, Spatial Analysis & Applied Data",
+  "tagline": "Interactive maps, live transit dashboards, and spatial projects built on public datasets.",
+  "bio": "Interdisciplinary background combining environmental law (J.D.), US Forest Service field cartography, GIS coursework at Penn State, and spatial and data analysis in Python, SQL, and Power BI.",
   "avatar": "",
   "bg": "/images/bg.jpg",
   "email": "",
@@ -19,7 +19,11 @@
     "SQL",
     "Power BI & DAX Studio",
     "Spatial Analysis & Data Modeling",
-    "GTFS-Realtime & REST APIs"
+    "GTFS-Realtime & REST APIs",
+    "Environmental Law & Policy (J.D.)",
+    "Statutory Compliance",
+    "Public Transit & GTFS",
+    "Field Cartography"
   ],
   "skillGroups": [
     {
@@ -40,6 +44,15 @@
         "Power BI & DAX Studio",
         "Spatial Analysis & Data Modeling",
         "GTFS-Realtime & REST APIs"
+      ]
+    },
+    {
+      "label": "Domain & Regulatory",
+      "items": [
+        "Environmental Law & Policy (J.D.)",
+        "Statutory Compliance",
+        "Public Transit & GTFS",
+        "Field Cartography"
       ]
     }
   ]

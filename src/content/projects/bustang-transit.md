@@ -4,7 +4,7 @@ date: "2026-09-01"
 tags: ["GTFS-Realtime", "Leaflet", "Transit Telemetry", "Python", "OpenStreetMap", "Web GIS"]
 featured: true
 order: 2
-summary: "Live transit map and arrival board for Colorado's Bustang bus system, displaying current bus locations, route status, and stop schedules from public GTFS-Realtime feeds."
+summary: "Real-time operations map and arrival board for Colorado's Bustang bus system, parsing public RTD/GTFS-Realtime feeds for vehicle positions, delays, route replay, and stop schedules."
 techStack: "Leaflet · GTFS-Realtime · Python · OpenStreetMap"
 thumbnail: "/images/bustang_network_map.png"
 heroImage: "/images/bustang_network_map.png"

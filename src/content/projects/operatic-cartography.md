@@ -4,7 +4,7 @@ date: "2026-08-01"
 tags: ["Spatial Humanities", "Interactive 3D", "Globe", "Cultural Cartography", "Historical GIS", "React"]
 featured: true
 order: 3
-summary: "3D globe and searchable directory of 395 opera houses and summer festivals worldwide, filterable by category, era, composer, style, and architect."
+summary: "Interactive 3D globe and filterable spatial database of 395 opera houses and summer festivals worldwide, indexed by category, historical era, composer, style, and architect."
 techStack: "React · 3D Cartography · Historical GIS"
 thumbnail: "/images/the_world_of_opera.png"
 heroImage: "/images/the_world_of_opera.png"

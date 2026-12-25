@@ -4,7 +4,7 @@ date: "2026-12-02"
 tags: ["Cartography", "MapLibre GL", "React", "TypeScript", "3D Terrain", "Open-Meteo", "WebGL2"]
 featured: true
 order: 1
-summary: "3D globe and terrain map of 4,336 ski areas worldwide, with 30-meter elevation shading, trail networks, and 7-day summit snowfall forecasts."
+summary: "3D terrain atlas of 4,336 ski areas worldwide combining 30-meter elevation data, classified trail networks, and 7-day summit snowfall forecasts from Open-Meteo."
 techStack: "MapLibre GL · React · TypeScript · Open-Meteo"
 thumbnail: "/images/snowglobe.png"
 heroImage: "/images/snowglobe.png"
