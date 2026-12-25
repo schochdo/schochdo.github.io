@@ -324,7 +324,7 @@ async function overlayLiveUsgs(metrics) {
       chunkSize: 25,
       timeoutMs: 15000
     });
-    const cdssUrl = 'https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev=ADATUNCO,BOUTUNCO,MOFTUNCO,ROBTUNCO';
+    const cdssUrl = 'https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev=ADATUNCO,BOUTUNCO,MOFTUNCO,ROBTUNCO,HOMTUNCO,TWITUNCO';
     const cdssPromise = fetch(cdssUrl, { headers: { 'Accept': 'application/json' }, signal: controller.signal })
       .then(res => (res.ok ? res.json() : null))
       .catch(() => null);
@@ -334,9 +334,10 @@ async function overlayLiveUsgs(metrics) {
 
     const liveById = {};
     for (const obs of (usgsResult?.observations || [])) {
-      if (obs.param === '00060' && obs.dataStatus !== 'offline') {
+      if (obs.param === '00060') {
+        const isCond = window.USGSClient?.isConditionStatus ? window.USGSClient.isConditionStatus(obs.dataStatus) : false;
         liveById[obs.siteCode] = {
-          flow_cfs: obs.value,
+          flow_cfs: (obs.value != null && !isCond && obs.dataStatus !== 'offline') ? obs.value : null,
           timestamp: obs.dateTime,
           age_hours: obs.ageHours,
           data_status: obs.dataStatus
@@ -452,13 +453,15 @@ function buildNodeList(metrics) {
       order = 200 + idx;
     }
 
-    const isOffline = s.flow_cfs == null || s.data_status === 'offline';
+    const isCond = window.USGSClient?.isConditionStatus ? window.USGSClient.isConditionStatus(s.data_status) : false;
+    const isOffline = s.flow_cfs == null || s.data_status === 'offline' || isCond;
     const isDelayed = s.data_status === 'delayed';
+    const condLabel = window.USGSClient?.formatConditionLabel ? window.USGSClient.formatConditionLabel(s.data_status) : 'Offline';
     const shortMd = s.timestamp && !isNaN(new Date(s.timestamp).getTime())
       ? new Date(s.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
       : '';
     const readingStr = isOffline 
-      ? `<span class="text-rose-600 font-semibold">Offline</span>`
+      ? `<span class="${isCond ? 'text-slate-600' : 'text-rose-600'} font-semibold">${condLabel}</span>`
       : `${s.flow_cfs.toLocaleString()} cfs${isDelayed ? ` <span class="text-[10px] text-amber-700 font-semibold">(Delayed${shortMd ? ' · ' + shortMd : ''})</span>` : ''}`;
 
     let noteText = s.notes || (
@@ -467,7 +470,9 @@ function buildNodeList(metrics) {
       s.id === '09085100' ? "Mainstem below Shoshone Power Plant tailrace return & Roaring Fork confluence" :
       (s.provider === 'USBR' ? "USBR Lower Colorado Hourly Hydroelectric Release" : "USGS NWIS Real-Time Discharge")
     );
-    if (isOffline) {
+    if (isCond) {
+      noteText = `USGS ${condLabel} — discharge suppressed (${formatTimestamp(s.timestamp)})`;
+    } else if (isOffline) {
       noteText = `Station Offline (Last reported: ${formatTimestamp(s.timestamp)})`;
     }
 

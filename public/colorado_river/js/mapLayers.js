@@ -557,11 +557,14 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           }
         }
 
+        const hoverCondLabel = window.USGSClient?.isConditionStatus && window.USGSClient.isConditionStatus(p.status)
+          ? `${window.USGSClient.formatConditionLabel(p.status)} (USGS)`
+          : 'Offline / N/A';
         const hoverFlowHtml = isUngaged
           ? `<span style="font-size:12.5px; font-weight:700; color:#648299;">Ungaged Reach</span>`
           : ((p.flow_cfs != null && Number.isFinite(Number(p.flow_cfs)))
               ? `${Number(p.flow_cfs).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#64748b;">cfs</span>`
-              : `<span style="font-size:12px; font-weight:600; color:#94a3b8;">Offline / N/A</span>`);
+              : `<span style="font-size:12px; font-weight:600; color:#64748b;">${hoverCondLabel}</span>`);
 
         showHoverTooltip(`
           <div style="font-family:'Inter',sans-serif; min-width: 190px; max-width: 270px; line-height:1.4;">
@@ -1069,11 +1072,14 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
     }
 
     const hasNumericFlow = !isUngaged && p.flow_cfs != null && Number.isFinite(Number(p.flow_cfs));
+    const clickCondLabel = window.USGSClient?.isConditionStatus && window.USGSClient.isConditionStatus(p.status)
+      ? `${window.USGSClient.formatConditionLabel(p.status)} (USGS)`
+      : 'Station Offline';
     const dischargeValueHtml = isUngaged
       ? `<span style="font-size:13px; font-weight:700; color:#5c6f7e;">Ungaged Section</span>`
       : (hasNumericFlow
           ? `<span style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${Number(p.flow_cfs).toLocaleString()} <span style="font-size:10px; font-weight:600; color:#5c5346;">cfs</span></span>`
-          : `<span style="font-size:13px; font-weight:700; color:#94a3b8;">Station Offline</span>`);
+          : `<span style="font-size:13px; font-weight:700; color:#64748b;">${clickCondLabel}</span>`);
 
     const dataHtml = `
       <div style="padding:2px;">

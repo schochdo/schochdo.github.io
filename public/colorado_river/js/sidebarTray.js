@@ -354,7 +354,10 @@ function populateTelemetryTable(metrics) {
       let b = "Upper Basin";
       if (s.id === "09380000") b = "Upper/Lower Divide";
       else if (["09402000", "09415000", "09426000", "09429100", "09466500", "09469500", "09474000", "09512165", "09514100", "09519800", "09520500", "09498500", "09511300"].includes(s.id)) b = "Lower Basin";
-      const readingStr = s.flow_cfs != null ? `${s.flow_cfs.toLocaleString()} cfs` : 'Telemetry Offline';
+      const trayCond = window.USGSClient?.isConditionStatus && window.USGSClient.isConditionStatus(s.data_status)
+        ? `${window.USGSClient.formatConditionLabel(s.data_status)} (USGS)`
+        : 'Telemetry Offline';
+      const readingStr = s.flow_cfs != null ? `${s.flow_cfs.toLocaleString()} cfs` : trayCond;
       return {
         id: s.id,
         name: s.name,

@@ -108,9 +108,11 @@ function toggleFlowHealthLayer(show) {
 function formatGaugePopup(s) {
   const isLeesFerry = s.id === "09380000";
   const isShoshone = s.id === "09070500";
+  const hasFlow = s.flow_cfs != null && Number.isFinite(Number(s.flow_cfs));
+  const condLabel = window.USGSClient?.formatConditionLabel ? window.USGSClient.formatConditionLabel(s.data_status) : 'Offline';
   const norm = getHistoricalNormal(s.id);
   let healthBadgeHtml = '';
-  if (norm && norm > 0) {
+  if (hasFlow && norm && norm > 0) {
     const pct = Math.round((s.flow_cfs / norm) * 100);
     const color = flowHealthColor(pct);
     const label = flowHealthLabel(pct);
@@ -156,7 +158,9 @@ function formatGaugePopup(s) {
       <strong style="font-size:13px; color:#0f172a; line-height:1.3; display:block;">${s.name}</strong>
       <div style="margin: 5px 0; padding: 5px 8px; background:#f2ede2; border-radius:3px; border:1px solid #cfc8ba; display:flex; justify-content:space-between; align-items:baseline;">
         <span style="font-size:11px; color:#5c5346; font-weight:600;">Discharge:</span>
-        <span style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${(s.flow_cfs || 0).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#5c5346;">cfs</span></span>
+        ${hasFlow
+          ? `<span style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums;">${Number(s.flow_cfs).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#5c5346;">cfs</span></span>`
+          : `<span style="font-size:13px; font-weight:700; color:#64748b;">${condLabel} (USGS)</span>`}
       </div>
       ${healthBadgeHtml}
       ${isShoshone ? `
@@ -248,9 +252,13 @@ function renderMetrics(metrics) {
     const isLeesFerry = s.id === "09380000";
     const highlightClass = isLeesFerry ? "lees-badge" : "";
 
+    const hasFlow = s.flow_cfs != null && Number.isFinite(Number(s.flow_cfs));
+    const condLabel = window.USGSClient?.formatConditionLabel ? window.USGSClient.formatConditionLabel(s.data_status) : 'Offline';
     const el = document.createElement('div');
     el.className = 'cfs-marker-wrap';
-    el.innerHTML = `<div class="cfs-badge gauge ${highlightClass}"><span class="cfs-val">${(s.flow_cfs || 0).toLocaleString()}</span> <span class="cfs-unit">cfs</span></div>`;
+    el.innerHTML = hasFlow
+      ? `<div class="cfs-badge gauge ${highlightClass}"><span class="cfs-val">${Number(s.flow_cfs).toLocaleString()}</span> <span class="cfs-unit">cfs</span></div>`
+      : `<div class="cfs-badge gauge ${highlightClass}" style="opacity:0.85;"><span class="cfs-val" style="color:#64748b;">${condLabel}</span></div>`;
 
     const popupHtml = formatGaugePopup(s);
     const popup = new maplibregl.Popup({ offset: 12 }).setHTML(popupHtml);
@@ -283,7 +291,9 @@ function renderMetrics(metrics) {
           <div style="font-size:9.5px; font-weight:700; color:#2b5c8f; text-transform:uppercase; letter-spacing:0.04em;">USGS GAGE</div>
           <strong style="font-size:13px; color:#0f172a; display:block; margin-top:1px;">${s.name}</strong>
           <div style="font-size:15px; font-weight:800; color:#2b5c8f; font-variant-numeric:tabular-nums; margin:3px 0;">
-            ${(s.flow_cfs || 0).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#5c5346;">cfs</span> ${healthText}
+            ${hasFlow
+              ? `${Number(s.flow_cfs).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#5c5346;">cfs</span> ${healthText}`
+              : `<span style="font-size:13px; font-weight:700; color:#64748b;">${condLabel} (USGS)</span>`}
           </div>
           <div style="font-size:10.5px; color:#5c5346;">Station ID: #${s.id}</div>
         </div>

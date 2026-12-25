@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -82,6 +83,26 @@ def compute_age_and_status(dt_str):
         status = "offline"
     return round(age_hours, 1), status
 
+USGS_QUALIFIER_STATUS_MAP = {
+    "Ice": "ice",
+    "Bkw": "backwater",
+    "Ssn": "seasonal",
+    "Eqp": "equipment",
+    "Mnt": "equipment",
+    "Dry": "offline",
+    "Fld": "offline",
+    "Dis": "offline",
+}
+
+
+def classify_usgs_condition(qualifiers):
+    """Maps USGS NWIS qualifiers for -999999 sentinel readings to a canonical data_status."""
+    for q in (qualifiers or []):
+        if q in USGS_QUALIFIER_STATUS_MAP:
+            return USGS_QUALIFIER_STATUS_MAP[q]
+    return "offline"
+
+
 def fetch_usbr_hourly_operations():
     """
     Extracts real-time Hoover Dam, Davis Dam, and Parker Dam releases and reservoir elevations
@@ -90,17 +111,21 @@ def fetch_usbr_hourly_operations():
     """
     url = "https://www.usbr.gov/lc/region/g4000/hourly/hourly.html"
     html_text = None
-    try:
-        r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=8)
-        if r.status_code == 200:
-            html_text = r.text
-    except Exception:
-        pass
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=15)
+            if r.status_code == 200 and r.text:
+                html_text = r.text
+                break
+        except Exception:
+            pass
+        if attempt < 2:
+            time.sleep(2 ** (attempt + 1))
 
     if not html_text:
         try:
             html_text = subprocess.check_output(
-                ["curl", "-s", "--max-time", "8", url],
+                ["curl", "-s", "--max-time", "15", url],
                 stderr=subprocess.DEVNULL
             ).decode("utf-8")
         except Exception:
@@ -171,41 +196,50 @@ def fetch_usgs_streamflow():
         values = ts["values"][0]["value"]
 
         if values:
-            valid_vals = [v for v in values if v.get("value") and v["value"] != "-999999"]
-            if valid_vals:
-                latest = valid_vals[-1]
-                val = float(latest["value"])
-                dt = latest["dateTime"]
-                age_hours, status = compute_age_and_status(dt)
-                flow = val if status != "offline" else None
+            latest_raw = values[-1]
+            raw_val_str = latest_raw.get("value")
+            dt = latest_raw.get("dateTime")
+            qualifiers = latest_raw.get("qualifiers") or []
+            try:
+                parsed_val = float(raw_val_str) if raw_val_str is not None else None
+            except (TypeError, ValueError):
+                parsed_val = None
 
-                if code == "09527700":
-                    results.append({
-                        "id": code,
-                        "name": name,
-                        "type": "diversion_canal",
-                        "destination": "Imperial & Coachella Valleys",
-                        "provider": "USGS",
-                        "flow_cfs": flow,
-                        "timestamp": dt,
-                        "age_hours": age_hours,
-                        "data_status": status,
-                        "lat": lat,
-                        "lon": lon
-                    })
-                else:
-                    results.append({
-                        "id": code,
-                        "name": name,
-                        "type": "streamflow",
-                        "provider": "USGS",
-                        "flow_cfs": flow,
-                        "timestamp": dt,
-                        "age_hours": age_hours,
-                        "data_status": status,
-                        "lat": lat,
-                        "lon": lon
-                    })
+            age_hours, age_status = compute_age_and_status(dt)
+            if parsed_val is None or parsed_val < 0 or raw_val_str == "-999999":
+                flow = None
+                status = classify_usgs_condition(qualifiers)
+            else:
+                status = age_status
+                flow = parsed_val if status != "offline" else None
+
+            if code == "09527700":
+                results.append({
+                    "id": code,
+                    "name": name,
+                    "type": "diversion_canal",
+                    "destination": "Imperial & Coachella Valleys",
+                    "provider": "USGS",
+                    "flow_cfs": flow,
+                    "timestamp": dt,
+                    "age_hours": age_hours,
+                    "data_status": status,
+                    "lat": lat,
+                    "lon": lon
+                })
+            else:
+                results.append({
+                    "id": code,
+                    "name": name,
+                    "type": "streamflow",
+                    "provider": "USGS",
+                    "flow_cfs": flow,
+                    "timestamp": dt,
+                    "age_hours": age_hours,
+                    "data_status": status,
+                    "lat": lat,
+                    "lon": lon
+                })
 
     return results
 
@@ -383,7 +417,7 @@ def fetch_reservoirs(usbr_hourly=None):
 
     def get_usgs_lake(site, param="62614"):
         try:
-            ts = fetch_usgs_iv([site], parameter_cd=param, timeout=8, retries=1)
+            ts = fetch_usgs_iv([site], parameter_cd=param, timeout=12, retries=2)
             if ts and ts[0]["values"][0]["value"]:
                 latest = ts[0]["values"][0]["value"][-1]
                 return latest["dateTime"], float(latest["value"])

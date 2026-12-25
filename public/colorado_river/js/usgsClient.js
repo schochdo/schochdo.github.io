@@ -1,6 +1,40 @@
 // Shared Browser USGS Instantaneous Telemetry Client
 // Single point of change for the upcoming waterservices.usgs.gov -> api.waterdata.usgs.gov migration.
 (function (global) {
+  const USGS_QUALIFIER_STATUS_MAP = {
+    Ice: 'ice',
+    Bkw: 'backwater',
+    Ssn: 'seasonal',
+    Eqp: 'equipment',
+    Mnt: 'equipment',
+    Dry: 'offline',
+    Fld: 'offline',
+    Dis: 'offline'
+  };
+
+  const CONDITION_LABELS = {
+    ice: 'Ice-Affected',
+    backwater: 'Backwater',
+    seasonal: 'Seasonal',
+    equipment: 'Equipment',
+    offline: 'Offline'
+  };
+
+  function classifyUsgsCondition(qualifiers) {
+    for (const q of (qualifiers || [])) {
+      if (USGS_QUALIFIER_STATUS_MAP[q]) return USGS_QUALIFIER_STATUS_MAP[q];
+    }
+    return 'offline';
+  }
+
+  function isConditionStatus(status) {
+    return status === 'ice' || status === 'backwater' || status === 'seasonal' || status === 'equipment';
+  }
+
+  function formatConditionLabel(status) {
+    return CONDITION_LABELS[String(status || '').toLowerCase()] || 'Offline';
+  }
+
   function classifyUsgsStatus(dateTime) {
     const ageHours = (Date.now() - new Date(dateTime).getTime()) / (1000 * 3600);
     const dataStatus = ageHours <= 6 ? 'live' : (ageHours <= 72 ? 'daily' : (ageHours <= 336 ? 'delayed' : 'offline'));
@@ -51,10 +85,13 @@
         if (!siteCode || !vals || vals.length === 0) continue;
 
         const latest = vals[vals.length - 1];
-        const value = parseFloat(latest.value);
-        if (Number.isNaN(value) || value < 0) continue;
+        const rawVal = latest.value;
+        const parsed = parseFloat(rawVal);
+        const { ageHours, dataStatus: ageStatus } = classifyUsgsStatus(latest.dateTime);
+        const isSentinel = rawVal === '-999999' || Number.isNaN(parsed) || parsed < 0;
+        const dataStatus = isSentinel ? classifyUsgsCondition(latest.qualifiers) : ageStatus;
+        const value = isSentinel ? null : parsed;
 
-        const { ageHours, dataStatus } = classifyUsgsStatus(latest.dateTime);
         observations.push({
           siteCode,
           siteName,
@@ -64,7 +101,8 @@
           lat,
           lon,
           ageHours,
-          dataStatus
+          dataStatus,
+          qualifiers: latest.qualifiers || []
         });
       }
 
@@ -77,6 +115,9 @@
 
   global.USGSClient = {
     fetchInstantaneous,
-    classifyUsgsStatus
+    classifyUsgsStatus,
+    classifyUsgsCondition,
+    isConditionStatus,
+    formatConditionLabel
   };
 })(window);

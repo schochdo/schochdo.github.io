@@ -19,7 +19,7 @@ import argparse
 import json
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(REPO_ROOT, "data", "colorado_river_basin.db")
@@ -41,10 +41,59 @@ def get_conn(db_path: str = DB_PATH) -> sqlite3.Connection:
     return conn
 
 
+CONDITION_STATUSES = {"ice", "backwater", "seasonal", "equipment"}
+MONTHLY_CANAL_IDS = {"09426650", "09522000"}
+
+
+def _recompute_freshness(rec: dict, *, allow_monthly: bool = False) -> dict:
+    """Recompute age_hours and data_status against current UTC time on export."""
+    ts = rec.get("timestamp")
+    dt_utc = None
+    if ts:
+        try:
+            dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone(timedelta(hours=-7)))
+            dt_utc = dt.astimezone(timezone.utc)
+        except Exception:
+            try:
+                dt = datetime.strptime(str(ts)[:10], "%Y-%m-%d").replace(tzinfo=timezone(timedelta(hours=-7)))
+                dt_utc = dt.astimezone(timezone.utc)
+            except Exception:
+                dt_utc = None
+
+    now_utc = datetime.now(timezone.utc)
+    age_hours = round(max(0.0, (now_utc - dt_utc).total_seconds() / 3600.0), 1) if dt_utc else 999999.0
+    rec["age_hours"] = age_hours
+
+    existing_status = (rec.get("data_status") or "").lower()
+    if existing_status in CONDITION_STATUSES:
+        rec["data_status"] = existing_status
+        if "flow_cfs" in rec:
+            rec["flow_cfs"] = None
+        return rec
+
+    is_monthly = allow_monthly and str(rec.get("id", "")) in MONTHLY_CANAL_IDS
+    max_delayed = 1440.0 if is_monthly else 336.0
+    if age_hours <= 6.0:
+        status = "live"
+    elif age_hours <= 72.0:
+        status = "daily"
+    elif age_hours <= max_delayed:
+        status = "delayed"
+    else:
+        status = "offline"
+
+    rec["data_status"] = status
+    if status == "offline" and "flow_cfs" in rec:
+        rec["flow_cfs"] = None
+    return rec
+
+
 def export_latest_metrics(conn: sqlite3.Connection) -> None:
     cur = conn.cursor()
     streamflows = [
-        dict(r) for r in cur.execute("""
+        _recompute_freshness(dict(r)) for r in cur.execute("""
             SELECT station_id AS id, name, provider, 'streamflow' AS type,
                    flow_cfs, timestamp_utc AS timestamp, age_hours, data_status,
                    latitude AS lat, longitude AS lon
@@ -54,7 +103,7 @@ def export_latest_metrics(conn: sqlite3.Connection) -> None:
         """).fetchall()
     ]
     tunnels = [
-        dict(r) for r in cur.execute("""
+        _recompute_freshness(dict(r)) for r in cur.execute("""
             SELECT station_id AS id, name, provider, 'diversion_tunnel' AS type,
                    flow_cfs, timestamp_utc AS timestamp, age_hours, data_status,
                    latitude AS lat, longitude AS lon
@@ -64,7 +113,7 @@ def export_latest_metrics(conn: sqlite3.Connection) -> None:
         """).fetchall()
     ]
     canals = [
-        dict(r) for r in cur.execute("""
+        _recompute_freshness(dict(r), allow_monthly=True) for r in cur.execute("""
             SELECT station_id AS id, name, provider, 'diversion_canal' AS type,
                    flow_cfs, timestamp_utc AS timestamp, age_hours, data_status,
                    latitude AS lat, longitude AS lon
@@ -100,7 +149,7 @@ def export_latest_metrics(conn: sqlite3.Connection) -> None:
 
     dam_releases = {}
     for dr in cur.execute("SELECT * FROM dam_releases_latest").fetchall():
-        dam_releases[dr["dam_key"]] = {
+        dam_releases[dr["dam_key"]] = _recompute_freshness({
             "id": dr["station_id"],
             "name": dr["name"],
             "flow_cfs": dr["flow_cfs"],
@@ -111,7 +160,7 @@ def export_latest_metrics(conn: sqlite3.Connection) -> None:
             "data_status": dr["data_status"],
             "lat": dr["lat"],
             "lon": dr["lon"],
-        }
+        })
 
     run_row = cur.execute("SELECT run_timestamp, validation_json FROM ingestion_runs ORDER BY run_id DESC LIMIT 1").fetchone()
     fetched_at = run_row["run_timestamp"] if run_row else datetime.now(timezone.utc).isoformat()

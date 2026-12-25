@@ -102,32 +102,37 @@ async function fetchLiveUSGS() {
     const name = siteNames[code] || obs.siteName;
     const val = obs.value;
     const data_status = obs.dataStatus;
-    const flow = data_status !== 'offline' ? val : null;
+    const isCond = window.USGSClient?.isConditionStatus ? window.USGSClient.isConditionStatus(data_status) : false;
+    const flow = (val != null && !isCond && data_status !== 'offline') ? val : null;
 
     if (code === "09527700" && param === "00060") {
       aac = { id: code, name, type: "diversion_canal", destination: "Imperial & Coachella Valleys", provider: "USGS", flow_cfs: flow, timestamp: obs.dateTime, age_hours: obs.ageHours, data_status, lat: obs.lat, lon: obs.lon };
     } else if (code === "09379900") {
       // Lake Powell live elevation
-      if (param === "62614") {
+      if (param === "62614" && val != null && val >= 0) {
         reservoirs["lake_powell"] = { elevation_ft: Math.round(val * 10) / 10, timestamp: obs.dateTime };
       }
     } else if (code === "09422500") {
       // Lake Mohave
-      if (!reservoirs["lake_mohave"]) reservoirs["lake_mohave"] = {};
-      if (param === "00054") {
-        reservoirs["lake_mohave"].storage_af = val;
-        reservoirs["lake_mohave"].timestamp = obs.dateTime;
-      } else if (param === "62614") {
-        reservoirs["lake_mohave"].elevation_ft = Math.round(val * 10) / 10;
+      if (val != null && val >= 0) {
+        if (!reservoirs["lake_mohave"]) reservoirs["lake_mohave"] = {};
+        if (param === "00054") {
+          reservoirs["lake_mohave"].storage_af = val;
+          reservoirs["lake_mohave"].timestamp = obs.dateTime;
+        } else if (param === "62614") {
+          reservoirs["lake_mohave"].elevation_ft = Math.round(val * 10) / 10;
+        }
       }
     } else if (code === "09427500") {
       // Lake Havasu
-      if (!reservoirs["lake_havasu"]) reservoirs["lake_havasu"] = {};
-      if (param === "00054") {
-        reservoirs["lake_havasu"].storage_af = val;
-        reservoirs["lake_havasu"].timestamp = obs.dateTime;
-      } else if (param === "62614") {
-        reservoirs["lake_havasu"].elevation_ft = Math.round(val * 10) / 10;
+      if (val != null && val >= 0) {
+        if (!reservoirs["lake_havasu"]) reservoirs["lake_havasu"] = {};
+        if (param === "00054") {
+          reservoirs["lake_havasu"].storage_af = val;
+          reservoirs["lake_havasu"].timestamp = obs.dateTime;
+        } else if (param === "62614") {
+          reservoirs["lake_havasu"].elevation_ft = Math.round(val * 10) / 10;
+        }
       }
     } else if (siteNames[code] && param === "00060") {
       streamflows.push({
@@ -240,24 +245,35 @@ function resolveStation(st) {
     };
   }
   const ts = st.timestamp || null;
-  let age = st.age_hours;
-  if (age == null && ts) {
+  let age = null;
+  if (ts && !isNaN(new Date(ts).getTime())) {
     age = Math.max(0, (Date.now() - new Date(ts).getTime()) / (1000 * 3600));
+  } else if (st.age_hours != null) {
+    age = st.age_hours;
   }
   age = age != null ? Math.round(age * 10) / 10 : 999999;
+
+  const isCond = window.USGSClient?.isConditionStatus ? window.USGSClient.isConditionStatus(st.data_status) : false;
+  if (isCond) {
+    const condLabel = window.USGSClient?.formatConditionLabel ? window.USGSClient.formatConditionLabel(st.data_status) : 'Offline';
+    return {
+      flow_cfs: null,
+      status: st.data_status,
+      timestamp: ts,
+      age_hours: age,
+      source_label: `USGS ${condLabel}`
+    };
+  }
   
   const isMonthlyStation = st.id && ['09426650', '09522000'].includes(String(st.id));
   const maxAllowedAge = isMonthlyStation ? 1440 : 336;
 
-  let status = st.data_status;
-  if (!status) {
-    if (age <= 6) status = 'live';
-    else if (age <= 72) status = 'daily';
-    else if (age <= maxAllowedAge) status = 'delayed';
-    else status = 'offline';
-  } else if (isMonthlyStation && status === 'offline' && age <= 1440 && st.flow_cfs != null) {
-    status = 'delayed';
-  }
+  let status;
+  if (age <= 6) status = 'live';
+  else if (age <= 72) status = 'daily';
+  else if (age <= maxAllowedAge) status = 'delayed';
+  else status = 'offline';
+  if (st.data_status === 'offline') status = 'offline';
   
   const rawFlow = st.flow_cfs;
   const isInvalidFlow = rawFlow == null || isNaN(rawFlow) || rawFlow < 0;
@@ -913,6 +929,8 @@ async function loadData(forceLive = false) {
           if (cIdx !== -1) {
             metrics.canals[cIdx].flow_cfs = live.aac.flow_cfs;
             metrics.canals[cIdx].timestamp = live.aac.timestamp;
+            metrics.canals[cIdx].age_hours = live.aac.age_hours;
+            metrics.canals[cIdx].data_status = live.aac.data_status;
             anyUpdated = true;
           }
         }
