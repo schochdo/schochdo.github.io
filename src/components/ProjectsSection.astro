@@ -23,83 +23,69 @@ interface Props {
 
 const { projects } = Astro.props;
 
-// Sort projects by order
 const sortedProjects = [...projects].sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
 ---
 
-<section id="projects" class="pt-6 pb-6 sm:pt-8 sm:pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mb-6 sm:mb-8">
-    <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
-      <span>🗺️</span> Portfolio
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-      Featured Projects
+<section id="projects" class="py-8 sm:py-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex items-baseline justify-between mb-5 sm:mb-6">
+    <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+      Projects
     </h2>
-    <p class="text-slate-600 dark:text-slate-400 mt-1 text-xs sm:text-sm leading-relaxed">
-      Interactive web maps, real-time data streaming, and web tools.
-    </p>
   </div>
 
-  <!-- Projects Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7" id="projects-grid">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projects-grid">
     {sortedProjects.map(project => {
       const highRes = project.data.heroImage || project.data.thumbnail;
 
       return (
-        <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl dark:hover:shadow-emerald-950/20 transition-all duration-300 flex flex-col">
-          <!-- Image Box (click to open high-res lightbox) -->
+        <article class="project-card group rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 overflow-hidden transition-colors flex flex-col">
           <div
-            class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 cursor-pointer group/img"
+            class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 cursor-pointer group/img"
             data-lightbox-trigger={highRes}
             data-lightbox-title={project.data.title}
             data-lightbox-desc={project.data.summary}
             role="button"
             tabindex="0"
-            aria-label={`View map for ${project.data.title}`}
+            aria-label={`Open full preview of ${project.data.title}`}
           >
             {project.data.thumbnail && (
               <img
                 src={project.data.thumbnail}
-                alt={project.data.title}
+                alt={`${project.data.title} interface screenshot`}
                 loading="lazy"
-                class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-102"
+                class="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.015]"
               />
             )}
           </div>
 
-          <!-- Content Details -->
-          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
             <div>
-              <!-- Tech Stack Line -->
               {project.data.techStack && (
-                <div class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 mb-2 tracking-tight">
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5 tracking-tight">
                   {project.data.techStack}
                 </div>
               )}
 
-              <!-- Title -->
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white tracking-tight mb-2">
                 {project.data.title}
               </h3>
 
-              <!-- Summary -->
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                 {project.data.summary}
               </p>
             </div>
 
-            <!-- Action buttons -->
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs font-semibold">
-              <div class="flex items-center gap-2">
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs font-medium">
+              <div>
                 {project.data.liveUrl && (
                   <a
                     href={project.data.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors flex items-center gap-1.5 shadow-sm shadow-emerald-600/20"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 transition-colors"
                   >
-                    <span>Launch Live App</span>
-                    <span>↗</span>
+                    <span>Open App</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
@@ -109,7 +95,7 @@ const sortedProjects = [...projects].sort((a, b) => (a.data.order || 99) - (b.da
                   href={project.data.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
                   title="Source Code"
                 >
                   GitHub

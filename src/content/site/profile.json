@@ -1,8 +1,8 @@
 {
   "name": "Douglas Schoch",
-  "headline": "Web GIS & Software Developer",
-  "tagline": "Interactive maps, automated data pipelines, and web applications spanning hydrology, transit, 3D cartography, and digital humanities.",
-  "bio": "I build interactive web maps, automated data pipelines, and web applications across varied fields—from hydrology and transit tracking to historical geography and linguistics.",
+  "headline": "",
+  "tagline": "Selected GIS, mapping, and web projects.",
+  "bio": "",
   "avatar": "",
   "bg": "/images/bg.jpg",
   "email": "",
@@ -12,15 +12,35 @@
   "skills": [
     "ArcGIS Pro & Spatial Analyst",
     "QGIS",
-    "Power BI & DAX Studio",
     "MapLibre GL & Leaflet",
-    "Python & Data Pipelines",
+    "3D Terrain & Relief",
+    "Cartographic Design",
+    "Python",
+    "SQL",
+    "Power BI & DAX Studio",
     "Spatial Analysis & Data Modeling",
-    "Agentic Coding Harnesses & Workflows",
-    "GTFS-Realtime & REST APIs",
-    "3D Cartography & WebGL",
-    "React & TypeScript",
-    "Environmental Law & Policy (J.D.)",
-    "Cartographic Design"
+    "GTFS-Realtime & REST APIs"
+  ],
+  "skillGroups": [
+    {
+      "label": "GIS & Cartography",
+      "items": [
+        "ArcGIS Pro & Spatial Analyst",
+        "QGIS",
+        "MapLibre GL & Leaflet",
+        "3D Terrain & Relief",
+        "Cartographic Design"
+      ]
+    },
+    {
+      "label": "Data & Analysis",
+      "items": [
+        "Python",
+        "SQL",
+        "Power BI & DAX Studio",
+        "Spatial Analysis & Data Modeling",
+        "GTFS-Realtime & REST APIs"
+      ]
+    }
   ]
 }

@@ -1,20 +1,19 @@
 ---
-title: "The World of Opera: Interactive 3D Atlas"
+title: "The World of Opera"
 date: "2026-08-01"
 tags: ["Spatial Humanities", "Interactive 3D", "Globe", "Cultural Cartography", "Historical GIS", "React"]
 featured: true
 order: 3
-category: "spatial-humanities"
-summary: "Interactive 3D globe and directory mapping historic opera houses, world premiere venues, and festival stages across centuries of global performance history."
-techStack: "React • 3D Cartography • Historical GIS"
+summary: "3D globe and searchable directory of 395 opera houses and summer festivals worldwide, filterable by category, era, composer, style, and architect."
+techStack: "React · 3D Cartography · Historical GIS"
 thumbnail: "/images/the_world_of_opera.png"
 heroImage: "/images/the_world_of_opera.png"
 liveUrl: "https://opera-map.vercel.app/"
 ---
 
-An interactive 3D geographic atlas and comprehensive directory cataloging historic opera houses, royal court theaters, and festival stages worldwide.
+3D geographic atlas and directory of 395 opera houses, court theaters, and summer festivals worldwide.
 
-### Features & Architecture
-- **Georeferenced Directory**: Historic opera houses and world premiere theaters cataloged with architectural and historical metadata.
-- **Multidimensional Filtering**: Filter venues by theater category, historical era, composer, and architect.
-- **Interactive 3D Globe**: Spherical 3D globe interface with smooth rotation, vector boundaries, and venue profiles.
+### Features
+- **Georeferenced Directory**: Historic opera houses and premiere venues cataloged with architectural and historical metadata.
+- **Filtering**: Filter venues by category, historical era, composer, architectural style, and architect.
+- **3D Globe**: Interactive globe with Natural Earth vector boundaries and venue profiles.

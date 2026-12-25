@@ -13,7 +13,7 @@ const projects = await getCollection('projects');
 ---
 
 <Layout
-  title={`${profileData.name} — ${profileData.headline}`}
+  title={profileData.headline ? `${profileData.name} — ${profileData.headline}` : profileData.name}
   description={profileData.tagline}
 >
   <main class="flex-1">

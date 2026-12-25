@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = "Douglas Schoch — Web GIS & Software Developer",
-  description = "Portfolio of Douglas Schoch. Topographic trail maps, historical cartography, spatial analytics, and interactive Web GIS applications."
+  title = "Douglas Schoch",
+  description = "Selected GIS, mapping, and web projects by Douglas Schoch."
 } = Astro.props;
 ---
 
@@ -21,22 +21,21 @@ const {
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Web GIS, Geospatial Developer, MapLibre GL, Leaflet, GTFS-Realtime, Python, Hydrology, Spatial Data Pipelines, 3D Cartography, Digital Humanities, NLP, Cartography" />
+    <meta name="keywords" content="Cartography, Web Maps, GIS, Spatial Analysis, MapLibre GL, Leaflet, GTFS-Realtime, Python, SQL, Power BI, QGIS, ArcGIS Pro" />
     <meta name="author" content="Douglas Schoch" />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/bustang_live_dashboard.jpg" />
+    <meta property="og:image" content="/images/snowglobe.png" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+  <body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
     <slot />
   </body>
 </html>

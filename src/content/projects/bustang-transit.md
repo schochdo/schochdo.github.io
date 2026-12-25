@@ -1,11 +1,11 @@
 ---
-title: "Colorado Bustang Live Transit Dashboard"
+title: "Colorado Bustang Transit Dashboard"
 date: "2026-09-01"
 tags: ["GTFS-Realtime", "Leaflet", "Transit Telemetry", "Python", "OpenStreetMap", "Web GIS"]
 featured: true
 order: 2
-summary: "Real-time transit dashboard and vehicle tracking map for Colorado's statewide bus network, decoding live vehicle coordinates, route performance, and stop departure times."
-techStack: "Leaflet • GTFS-Realtime • Python • OpenStreetMap"
+summary: "Live transit map and arrival board for Colorado's Bustang bus system, displaying current bus locations, route status, and stop schedules from public GTFS-Realtime feeds."
+techStack: "Leaflet · GTFS-Realtime · Python · OpenStreetMap"
 thumbnail: "/images/bustang_network_map.png"
 heroImage: "/images/bustang_network_map.png"
 liveUrl: "https://transit-dashboard-ap50.onrender.com"
@@ -13,9 +13,9 @@ githubUrl: "https://github.com/schochdo/schochdo.github.io"
 category: "real-time"
 ---
 
-A real-time transit intelligence dashboard and live interactive map tracking Colorado's statewide intercity bus network.
+Live transit dashboard and map tracking Colorado's Bustang intercity bus network.
 
-### Features & Architecture
-- **Live Vehicle Positions**: Real-time coordinates and bearings decoded directly from GTFS-Realtime protocol buffer streams.
-- **Stop Search & Departures**: Statewide search with live arrival/departure predictions and headway monitoring.
-- **Open Mapping Stack**: Lightweight Leaflet and OpenStreetMap rendering with zero vendor lock-in.
+### Features
+- **Live Vehicle Positions**: Bus locations and headings parsed directly from GTFS-Realtime protocol buffer feeds.
+- **Stop Search & Departures**: Statewide stop lookup with arrival predictions, delay tracking, and trip replay.
+- **Open Mapping Stack**: Built with Leaflet and OpenStreetMap/CARTO basemaps.
